@@ -9,8 +9,3 @@
 - **Carnet:** C26701
 - **Autora:** Tatiana Paramo Lopez
 - **Carnet:** C25795
-
----
-### **Enlace al documento**
-
-https://docs.google.com/document/d/1kqVLvrdKXGb-KhD7WylPaScmgBwxRqIqwnTzpwame2g/edit?usp=sharing

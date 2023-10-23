@@ -117,7 +117,7 @@ void Memory::print() {
         cout << endl;
     } else if (this->size == 24) {
         for (int r = 0; r < this->size; r++) {
-            cout << this->get(r);
+            cout << this->get(r)<<" ";
             if (r == 5 || r == 11 || r == 17) {
                 cout << "\n" << endl;
             }
@@ -125,7 +125,7 @@ void Memory::print() {
         cout << endl;
     } else if (this->size == 30) {
         for (int r = 0; r < this->size; r++) {
-            cout << this->get(r);
+            cout << this->get(r)<< " ";
             if (r == 5 || r == 11 || r == 17 || r == 23) {
                 cout << "\n" << endl;
             }

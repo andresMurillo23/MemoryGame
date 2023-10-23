@@ -2,23 +2,26 @@
 #include <iostream> 
 #include <string>
 #include <sstream>
+#include <chrono>
+#include <thread> 
 using namespace std;
+using namespace std::this_thread; 
+using namespace std::chrono; 
+void Game::Gaming(Memory* matrix, int dificult){
 
-void Game::Gaming(Memory* matrix, string dificult){
-
-    if(dificult == "Pacifico"){
+    if(dificult == 1){
 
         pacifico(matrix);
         
     } else {
 
-        if(dificult == "Competitivo"){
+        if(dificult == 2){
 
             competitivo(matrix);
 
         } else {
 
-            if(dificult == "Multijugador") {
+            if(dificult == 3) {
                 multijugador(matrix);
             }
         }
@@ -32,10 +35,7 @@ void Game::pacifico(Memory * matrix){
     int res = 2;
 
     int resultado = matrix->completeMatrix(); 
-    cout << resultado << "jaja" <<endl; 
-
     while(!resultado){
-
         cout << "DIGITE LAS POSICIONES DE LAS CARTAS QUE DESEA VOLTEAR" << endl;
         cin >> posx;
         cin >> posy;
@@ -43,54 +43,59 @@ void Game::pacifico(Memory * matrix){
 
         if(res){
 
-            cout << "EN HORA BUENA SON IGUALEEES!!!" << endl;
-            cout << "VAMOSSSS MISAMORES PONGA OTRAS CARTAS PUES" << endl;
+            cout << "Muy bien, son iguales" << endl;
 
         }else{
 
-            cout << "Vuelvalo a intentar mae" << endl; 
+            cout << "Vuelva a intentar" << endl; 
 
         }
-
         matrix->print(); 
         resultado = matrix->completeMatrix();
-
     }
 
-    cout << "Ya termino, que bendicion" << endl; 
+    cout << "Fin partida" << endl; 
 }
-
+void Game::timer(int& minuto, int& segundo){
+        while(1==1){
+        system("clear"); 
+        cout<<"                                                       Timer"<<endl; 
+        cout<< "                                                         " <<minuto<<":"<<segundo<<endl; 
+        sleep_for(seconds(1));   
+        segundo--; 
+        if(segundo==0){
+            minuto--;
+            segundo = 59; 
+        }
+        }
+}
 void Game::competitivo(Memory * matrix){
     //aca es con el timer hay que modificar eso
     int posx = 0;
     int posy = 0; 
     int res=2;
     int resultado = matrix->completeMatrix(); 
-    cout << resultado << "jaja" << endl; 
-
-    while(!resultado){
-
+    
+    int segundo =59; 
+    int minuto=5; 
+    while(!resultado){  
         cout << "DIGITE LAS POSICIONES DE LAS CARTAS QUE DESEA VOLTEAR" << endl;
         cin >> posx;
         cin >> posy;
         res = matrix->verify(posx,posy); 
-
         if(res) {
-
-            cout << "EN HORA BUENA SON IGUALEEES!!!" << endl;
-            cout << "VAMOSSSS MISAMORES PONGA OTRAS CARTAS PUES" << endl;
-
+          
+            cout << "Muy bien, son iguales" << endl;
         } else {
+         
+            cout<<"Vuelva a intentar"<<endl; 
 
-            cout<<"Vuelvalo a intentar mae"<<endl; 
-
-        }
-
+        }  
         matrix->print(); 
-        resultado = matrix->completeMatrix();
+        resultado = matrix->completeMatrix(); 
     }
 
-    cout<<"Ya termino, que bendicion"<<endl; 
+    cout<<"Fin partida"<<endl; 
 
 }
 void Game::multijugador(Memory * matrix){
@@ -102,8 +107,7 @@ void Game::multijugador(Memory * matrix){
     int countJ1= 0;
     int countJ2=0;  
     int resultado = matrix->completeMatrix(); 
-    cout << resultado << "jaja" << endl; 
-
+   
     while(!resultado){
 
         cout << "JUGADOR 1 DIGITE LAS POSICIONES DE LAS CARTAS QUE DESEA VOLTEAR" << endl;
@@ -114,11 +118,10 @@ void Game::multijugador(Memory * matrix){
         if(res){
 
             countJ1++; 
-            cout << "EN HORA BUENA SON IGUALEEES!!!" << endl;
-            cout << "VAMOSSSS MISAMORES PONGA OTRAS CARTAS PUES" << endl;
+            cout << "Muy bien jugador 1, son iguales" << endl;
 
         }else{
-            cout << "Vuelvalo a intentar mae" << endl; 
+            cout << "Vuelva a intentar " << endl; 
         }
         cout << "JUGADOR 2 DIGITE LAS POSICIONES DE LAS CARTAS QUE DESEA VOLTEAR" << endl;
         cin >> posx;
@@ -128,12 +131,11 @@ void Game::multijugador(Memory * matrix){
         if (res) {
 
             countJ2++; 
-            cout << "EN HORA BUENA SON IGUALEEES!!!" << endl;
-            cout << "VAMOSSSS MISAMORES PONGA OTRAS CARTAS PUES" << endl;
+            cout << "Muy bien jugador 2, son iguales" << endl;
 
         } else {
 
-            cout << "Vuelvalo a intentar mae" << endl; 
+            cout << "Vuelva a intentar " << endl; 
         }
 
         matrix->print(); 
@@ -144,7 +146,7 @@ void Game::multijugador(Memory * matrix){
     }else{
         cout << "JUGADOR 2 GANO" << endl;
     }
-    cout << "Ya termino, que bendicion" << endl; 
+    cout << "Fin partida" << endl; 
 
 }
 Game::~Game (){

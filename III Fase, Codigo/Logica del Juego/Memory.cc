@@ -198,7 +198,7 @@ int Memory::completeMatrix(){
             result++;
         }
     }
-    if(result == (size-1)){
+    if(result == size){
         result =1;
     }
     else{

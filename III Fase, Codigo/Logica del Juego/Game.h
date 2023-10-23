@@ -8,11 +8,12 @@
  class Game{
    
    public:
-      void Gaming(Memory*, std::string);
+      void Gaming(Memory*, int);
       void pacifico(Memory*);
       void competitivo(Memory*);
       void multijugador(Memory*);
+      void timer(int&, int&); 
       ~Game ();	
-      			// Destroy the memory game matrix, free
+     // Destroy the memory game matrix, free
  };
  #endif

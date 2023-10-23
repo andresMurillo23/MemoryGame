@@ -13,7 +13,6 @@
       void competitivo(Memory*);
       void multijugador(Memory*);
       void timer(int&, int&); 
-      ~Game ();	
-     // Destroy the memory game matrix, free
+      ~Game ();	// Destroy t
  };
  #endif

@@ -9,7 +9,6 @@
  *
 **/
 
-
 #include <iostream>
 #include "Memory.h"
 #include <random>
@@ -22,17 +21,16 @@ using namespace std;
 **/
 extern "C" long init( int);					// row, col
 extern "C" void destroy( long *);				// addr
-extern "C" void allset( long *, int, int );		// addr, row,col value
 extern "C" void eleset( long *, int, int );		// addr, posR, posC, value
 extern "C" long eleget( long *, int);			// addr, posR, posC
-extern "C" long posverify( long, long);                 // posx, posy
+extern "C" long posverify( long, long);         // posx, posy
 
 /**
  * Memory constructor of size elements
  *  
 **/
 Memory::Memory( int size) {
-   this->matrix = (long *) init(size);	// Call init assembly routine
+   this->matrix = (long *) init(size);	
    if ( 0 == this->matrix) {
       exit( 1 );
    }
@@ -47,12 +45,11 @@ Memory::Memory( int size) {
  *  
 **/
 Memory::Memory( int size, long value ) {
-    this->matrix = (long *) init(size);	// Call init assembly routine
+    this->matrix = (long *) init(size);	
    if ( 0 == this->matrix) {
       exit( 1 );
    }
    this->size = size; 
-   this->allSet( value );
 
 }
 
@@ -66,17 +63,6 @@ Memory::~Memory() {
    printf( "Calling destructor\n" );
    destroy(  this->matrix);
 }
-
-
-/**
- *   Set the entire memory to an initial value
-**/
-void Memory::allSet( long value ) {
-
-   allset( this->matrix, this->size,  value );  //VERIFICAR SI HAY QUE ELIMINARLO 
-
-}
-
 
 /**
  *   Set a specific position to a value
@@ -133,7 +119,9 @@ void Memory::print() {
         cout << endl;
     }
 }
-
+/**
+ *   verifica si las posiciones son iguales 
+**/
 long Memory::verify(int x,int y){
      long result = 0; 
      if (x<= this->size){
@@ -147,7 +135,9 @@ long Memory::verify(int x,int y){
      }
      return result; 
 }
-  
+/**
+ *   llena la matriz con numeros aleatorios 
+**/ 
 void Memory::fillMatrix(){
      int aux = this->size/2; 
      int count=0; 
@@ -191,6 +181,9 @@ void Memory::fillMatrix(){
         count++; 
     }
 }  
+/**
+ *   Verifica si ya la matriz esta completamente llena por el usuario 
+**/
 int Memory::completeMatrix(){
     int result =0; 
     for (int i = 0; i < size; i++) {

@@ -7,28 +7,38 @@
 using namespace std;
 using namespace std::this_thread; 
 using namespace std::chrono; 
-void Game::Gaming(Memory* matrix, int dificult){
 
-    if(dificult == 1){
+/**
+ * Constructor Game
+ *@param matrix, es la matriz del juego 
+ *@param mode, es el tipo de juego que desea el usuario 
+ *  
+**/
+void Game::Gaming(Memory* matrix, int mode){
+
+    if(mode == 1){
 
         pacifico(matrix);
         
     } else {
 
-        if(dificult == 2){
+        if(mode == 2){
 
             competitivo(matrix);
 
         } else {
 
-            if(dificult == 3) {
+            if(mode == 3) {
                 multijugador(matrix);
             }
         }
     }
 
 }
-
+/**
+ * Meetodo logico del juego en modo pacifico 
+ *  
+**/
 void Game::pacifico(Memory * matrix){
     int posx = 0;
     int posy = 0; 
@@ -56,6 +66,10 @@ void Game::pacifico(Memory * matrix){
 
     cout << "Fin partida" << endl; 
 }
+/**
+ * Timer del modo competitivo 
+ *  
+**/
 void Game::timer(int& minuto, int& segundo){
         while(1==1){
         system("clear"); 
@@ -69,6 +83,10 @@ void Game::timer(int& minuto, int& segundo){
         }
         }
 }
+/**
+ * Metodo logico del juego en modo competitivo
+ *  
+**/
 void Game::competitivo(Memory * matrix){
     //aca es con el timer hay que modificar eso
     int posx = 0;
@@ -98,6 +116,10 @@ void Game::competitivo(Memory * matrix){
     cout<<"Fin partida"<<endl; 
 
 }
+/**
+ * Metodo logico del juego en modo multijugador 
+ *  
+**/
 void Game::multijugador(Memory * matrix){
 
     //variables locales; son puros counters 
@@ -149,6 +171,10 @@ void Game::multijugador(Memory * matrix){
     cout << "Fin partida" << endl; 
 
 }
+/**
+ * Destructor del juego
+ *  
+**/
 Game::~Game (){
     
 }	

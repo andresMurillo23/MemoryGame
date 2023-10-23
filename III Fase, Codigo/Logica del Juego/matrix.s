@@ -40,17 +40,6 @@ destroy:				    # For class destructor
 	ret
 
 # ---------------------------------------------------------------------------
-allset:				        # For method "allSet" DI address, SI row, DX col, CX value
-	mov	%rsi, %r8
-	xor	%rsi, %rdx
-next:
-	mov	%rcx, ( %rdi, %rdx, 8 )
-	inc	%rsi
-    inc	%rdx
-	loop	next
-	ret
-
-# ---------------------------------------------------------------------------
 eleset:	   			# For "set" method: DI address, SI position, DX value
 	mov	%rdx, (%rdi, %rsi, 8)
 	ret

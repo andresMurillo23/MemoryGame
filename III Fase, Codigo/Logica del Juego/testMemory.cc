@@ -43,19 +43,19 @@ int main( int cantidad, char ** argumentos ) {
      } 
      switch(dificultad){
        case 1: 
-        m = new Memory(16); 
-        game->Gaming(m, mode); 
+           m = new Memory(16); 
+           game->Gaming(m, mode); 
        break; 
        case 2:
-       m = new Memory(24); 
-       game->Gaming(m, mode); 
+          m = new Memory(24); 
+          game->Gaming(m, mode); 
        break; 
        case 3:
-       m = new Memory(30); 
-       game->Gaming(m, mode); 
+          m = new Memory(30); 
+          game->Gaming(m, mode); 
        break; 
-       case 4:
-       cout<<"Saliendo del juego"<<endl; 
+        case 4:
+           cout<<"Saliendo del juego"<<endl; 
        break; 
      }
    }

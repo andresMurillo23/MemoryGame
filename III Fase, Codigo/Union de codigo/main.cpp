@@ -19,7 +19,7 @@
 #include "Memory.h"
 #include "Game.h"
 
-
+extern "C" long eleget(long*, int);
 
 /**
  * @brief Función principal del programa.
@@ -417,95 +417,51 @@ int main(int argc, char *argv[]) {
 
 ////////////////////////////////////////////////////////////
 // VENTANA DE MATRIZ RANDOM GENERADA EN INTERFAZ SE DEBE CAMBIAR Y LIGAR A LA MATRIZ GENERADA POR ABAJO 
+    
+    
     // Ventana del juego
     QWidget gameWindow;
-    QGridLayout gameLayout(&gameWindow);
+    QGridLayout gameLayout;
+    gameWindow.setLayout(&gameLayout);
     gameWindow.setStyleSheet("background-image: url(images/space.jpg);");
 
-
-
+    // Instancia de la clase Memory
+    Memory memoryGame(16); // Suponiendo que el constructor toma el número total de elementos
 
     // Cargar imágenes para las cartas
     QVector<QPixmap> images;
-    for (int i = 1; i <= 8; i++) {
-        images.push_back(QPixmap(QString("path_to_images/image%1.jpg").arg(i)));
-    }
+    for (int i = 1; i <= 8; ++i) {
 
+        QPixmap pixmap(QString("path_to_images/image%1.jpg").arg(i));
+        if (pixmap.isNull()) {
 
-
-
-
-    // Mezclar las imágenes
-    std::random_device rd;
-    std::mt19937 g(rd());
-    QVector<QPixmap> shuffledImages = images + images; // Duplica las imágenes para tener pares
-    std::shuffle(shuffledImages.begin(), shuffledImages.end(), g);
-
-
-
-    // Mostrar la imagen cuando se haga clic en una carta
-    QVector<QPushButton*> buttons;
-    QVector<QPushButton*> flippedButtons; // Almacena las cartas que se han volteado
-    QVector<int> flippedIndices; // Almacena los índices de las imágenes de las cartas volteadas
-    int flippedCount = 0; // Cuenta las cartas que se han volteado
-
-
-
-
-
-    QMap<QPushButton*, int> buttonNumbers;
-    int number = 0; // Este número representa el ID único de la imagen
-
-    for (int i = 0; i < 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            QPushButton *button = new QPushButton();
-            button->setStyleSheet("background-color: black");
-            button->setFixedSize(100, 100); // Tamaño de las cartas
-            gameLayout.addWidget(button, i, j);
-            buttons.push_back(button);
-            buttonNumbers[button] = number++; // Asigna un número único a cada botón
-
-            QObject::connect(button, &QPushButton::clicked, [button, &buttonNumbers, &shuffledImages, &flippedButtons, &flippedIndices, &flippedCount]() {
-                if (flippedCount < 2) {
-                    int buttonNumber = buttonNumbers[button]; // Obtiene el número asociado al botón
-                    button->setIcon(QIcon(shuffledImages[buttonNumber]));
-                    button->setIconSize(QSize(90, 90)); // Ajusta el tamaño de la imagen al tamaño del botón
-                    flippedButtons.push_back(button);
-                    flippedIndices.push_back(buttonNumber);
-                    flippedCount++;
-
-                    if (flippedCount == 2) {
-                        QTimer::singleShot(1000, [&flippedButtons, &flippedIndices, &flippedCount, &shuffledImages]() {
-                            if (shuffledImages[flippedIndices[0]] == shuffledImages[flippedIndices[1]]) {
-                                // Las cartas hacen match, las ocultamos
-                                for (auto &btn : flippedButtons) {
-                                    btn->hide();
-                                }
-                            } else {
-                                // Las cartas no hacen match, las volteamos de nuevo
-                                for (auto &btn : flippedButtons) {
-                                    btn->setIcon(QIcon()); // Quita la imagen, poniendo la carta boca abajo
-                                }
-                            }
-                            flippedButtons.clear();
-                            flippedIndices.clear();
-                            flippedCount = 0;
-                        });
-                    }
-                }
-            });
+            qDebug() << "Failed to load image:" << i;
         }
+
+        images.push_back(pixmap);
     }
 
+    // Crear botones y asignar imágenes basadas en la matriz de Memory
+    QVector<QPushButton*> buttons(16);
+    for (int i = 0; i < 16; ++i) {
+        buttons[i] = new QPushButton();
+        buttons[i]->setFixedSize(100, 100);
+        buttons[i]->setStyleSheet("background-color: black;");
 
+        // Calcula la fila y la columna basada en el índice lineal
+        int row = i / 4;
+        int col = i % 4;
 
+        // Asigna una imagen al botón basado en el valor de la matriz
+        long imageIndex = memoryGame.get(i); // Suponiendo que 'i' es la posición que quieres consultar
+        buttons[i]->setIcon(QIcon(images[imageIndex % images.size()]));
+        buttons[i]->setIconSize(QSize(90, 90));
 
+        // Añade el botón al layout
+        gameLayout.addWidget(buttons[i], row, col);
 
-
-
-
-
-
+        // Conectar señales y slots aquí si es necesario
+    }
 
 
 

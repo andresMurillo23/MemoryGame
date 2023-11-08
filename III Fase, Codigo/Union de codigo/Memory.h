@@ -19,8 +19,14 @@
       long verify(int,int);    // Verify game cards
       void fillMatrix(); 
       int completeMatrix();
+      
+
+
+      long getElement(int);
    private:
       int size; 
       long * matrix;			// vector address
+
+
  };
  #endif

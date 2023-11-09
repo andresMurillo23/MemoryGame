@@ -9,7 +9,6 @@
 #include <QTimer>
 #include <QDesktopWidget>
 
-
 #include <QGridLayout>
 #include <QVector>
 #include <QPixmap>
@@ -20,6 +19,7 @@
 #include "Game.h"
 
 extern "C" long eleget(long*, int);
+
 
 /**
  * @brief Función principal del programa.
@@ -46,8 +46,6 @@ int main(int argc, char *argv[]) {
         QFont pixelFont(fontFamily);
         app.setFont(pixelFont);
     }
-
-
 
 
     //CREA COSAS IMPORTANTES
@@ -136,7 +134,6 @@ int main(int argc, char *argv[]) {
 
 
 
-
     // Configuración restante de la ventana principal LISTO 
     mainLayout.addSpacing(100);
     mainLayout.addWidget(&buttonJugar, 0, Qt::AlignCenter);
@@ -213,7 +210,7 @@ int main(int argc, char *argv[]) {
     buttonMultiplayer.setStyleSheet(buttonStyle);
     modeSelectLayout.addWidget(&buttonMultiplayer, 0, Qt::AlignCenter);
 
-    QPushButton buttonPacifico2("Pacifico");
+    QPushButton buttonPacifico2("Competitivo"); //antes pacifico
     buttonPacifico2.setFixedSize(200, 60);
     buttonPacifico2.setStyleSheet(buttonStyle);
     modeSelectLayout.addWidget(&buttonPacifico2, 0, Qt::AlignCenter);
@@ -340,7 +337,6 @@ int main(int argc, char *argv[]) {
 
 
 
-
 //////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // PRUEBAS CON EL TIMER 
@@ -399,18 +395,11 @@ int main(int argc, char *argv[]) {
 
     timer->start(1000);  // Inicia el temporizador para que se ejecute cada segundo (1000 milisegundos)
 
-    QObject::connect(&buttonIntermedio, &QPushButton::clicked, [&](){
-        remainingTime = 60;  // Restablece el tiempo a 60 segundos.
-        timer->start(1000);  // Reinicia el temporizador.
-        stackedWidget.setCurrentIndex(5);  // Muestra la ventana del temporizador.
-    });
-
-
-
-
-
-
-
+    // QObject::connect(&buttonIntermedio, &QPushButton::clicked, [&](){
+    //     remainingTime = 60;  // Restablece el tiempo a 60 segundos.
+    //     timer->start(1000);  // Reinicia el temporizador.
+    //     stackedWidget.setCurrentIndex(5);  // Muestra la ventana del temporizador.
+    // });
 
 
 
@@ -419,7 +408,7 @@ int main(int argc, char *argv[]) {
 // VENTANA DE MATRIZ RANDOM GENERADA EN INTERFAZ SE DEBE CAMBIAR Y LIGAR A LA MATRIZ GENERADA POR ABAJO 
     
     
-    // Ventana del juego
+    // Ventana del juego para pacifico 
     QWidget gameWindow;
     QGridLayout gameLayout;
     gameWindow.setLayout(&gameLayout);
@@ -427,6 +416,7 @@ int main(int argc, char *argv[]) {
 
     // Instancia de la clase Memory
     Memory memoryGame(16); // Suponiendo que el constructor toma el número total de elementos
+    int pairsFound = 0;  // varible que va contando las parejas encontradas 
 
     // Cargar imágenes para las cartas
     QVector<QPixmap> images;
@@ -443,26 +433,203 @@ int main(int argc, char *argv[]) {
 
     // Crear botones y asignar imágenes basadas en la matriz de Memory
     QVector<QPushButton*> buttons(16);
+    QVector<int> flippedIndices; // Almacena los índices de las cartas volteadas
+    int flippedCount = 0; // Cuenta las cartas que se han volteado
+
     for (int i = 0; i < 16; ++i) {
-        buttons[i] = new QPushButton();
+        buttons[i] = new QPushButton(&gameWindow); // Asegúrate de crear el botón con 'new'
         buttons[i]->setFixedSize(100, 100);
         buttons[i]->setStyleSheet("background-color: black;");
-
+        buttons[i]->setIconSize(QSize(90, 90));
+        buttons[i]->setProperty("flipped", false); // Inicializa la propiedad 'flipped'
         // Calcula la fila y la columna basada en el índice lineal
         int row = i / 4;
         int col = i % 4;
 
-        // Asigna una imagen al botón basado en el valor de la matriz
-        long imageIndex = memoryGame.get(i); // Suponiendo que 'i' es la posición que quieres consultar
-        buttons[i]->setIcon(QIcon(images[imageIndex % images.size()]));
-        buttons[i]->setIconSize(QSize(90, 90));
-
         // Añade el botón al layout
         gameLayout.addWidget(buttons[i], row, col);
 
-        // Conectar señales y slots aquí si es necesario
+        // Conectar el evento clicked a una función lambda que maneja la lógica del juego
+        QObject::connect(buttons[i], &QPushButton::clicked, [&, i]() {
+            if (flippedCount < 2 && !buttons[i]->property("flipped").toBool()) {
+                // Muestra la imagen
+                long imageIndex = memoryGame.get(i);
+                buttons[i]->setIcon(QIcon(images[imageIndex % images.size()]));
+                buttons[i]->setIconSize(QSize(90, 90));
+                buttons[i]->setProperty("flipped", true);
+                flippedIndices.push_back(i);
+                flippedCount++;
+
+                // Si hay dos cartas volteadas, verifica si hacen match
+                if (flippedCount == 2) {
+                    int firstCardIndex = flippedIndices[0];
+                    int secondCardIndex = flippedIndices[1];
+
+                    // Verifica si las dos cartas seleccionadas hacen match
+                    bool match = memoryGame.verify(firstCardIndex, secondCardIndex);
+
+                    if (match) {
+                        // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
+                        QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
+                            buttons[firstCardIndex]->setVisible(false);
+                            buttons[secondCardIndex]->setVisible(false);
+                            flippedIndices.clear();
+                            flippedCount = 0;
+                            pairsFound++; // Incrementa el contador de parejas encontradas
+
+                            // Verifica si se han encontrado todas las parejas
+                            if (pairsFound == images.size()) { // Suponiendo que hay una pareja por imagen
+                                // Muestra la ventana de felicitaciones
+                                //congratulationsWindow.show();
+                                stackedWidget.setCurrentIndex(7);
+                            }
+                        });
+                    } else {
+                        // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
+                        QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
+                            buttons[firstCardIndex]->setIcon(QIcon());
+                            buttons[firstCardIndex]->setProperty("flipped", false);
+                            buttons[secondCardIndex]->setIcon(QIcon());
+                            buttons[secondCardIndex]->setProperty("flipped", false);
+                            flippedIndices.clear();
+                            flippedCount = 0;
+                        });
+                    }
+                }
+            }
+            // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
+            else if (flippedCount == 2) {
+                for (auto &button : buttons) {
+                    button->setEnabled(false);
+                }
+                QTimer::singleShot(2000, [&]() {
+                    for (auto &button : buttons) {
+                        if (button->isVisible()) {
+                            button->setEnabled(true);
+                        }
+                    }
+                });
+            }
+        });
     }
 
+    
+
+
+    /////////////////////////////////////////
+    // Ventana del juego para modo intermedio
+
+    // QWidget gameWindowIntermediate;
+    // QGridLayout gameLayoutIntermediate;
+    // gameWindowIntermediate.setLayout(&gameLayoutIntermediate);
+    // gameWindowIntermediate.setStyleSheet("background-image: url(images/space.jpg);");
+
+    // // Instancia de la clase Memory para el modo intermedio
+    // Memory memoryGameIntermediate(24); // Suponiendo que el constructor toma el número total de elementos
+    // int pairsFoundIntermediate = 0;  // Variable que va contando las parejas encontradas 
+
+    // // Cargar imágenes para las cartas en modo intermedio
+    // QVector<QPixmap> imagesIntermediate;
+    // for (int i = 1; i <= 12; ++i) {  // Ahora necesitas 12 imágenes diferentes para 24 cartas
+    //     QPixmap pixmap(QString("path2/image%1.jpg").arg(i));
+    //     if (pixmap.isNull()) {
+    //         qDebug() << "Failed to load image:" << i;
+    //     }
+    //     imagesIntermediate.push_back(pixmap);
+    // }
+
+    // // Crear botones y asignar imágenes basadas en la matriz de Memory para modo intermedio
+    // QVector<QPushButton*> buttonsIntermediate(24);
+    // QVector<int> flippedIndicesIntermediate; // Almacena los índices de las cartas volteadas en modo intermedio
+    // int flippedCountIntermediate = 0; // Cuenta las cartas que se han volteado en modo intermedio
+
+    // for (int i = 0; i < 24; ++i) {
+
+
+        
+    //     buttonsIntermediate[i] = new QPushButton(&gameWindowIntermediate);
+    //     buttonsIntermediate[i]->setFixedSize(80, 80);
+    //     buttonsIntermediate[i]->setStyleSheet("background-color: black;");
+    //     buttonsIntermediate[i]->setIconSize(QSize(70, 70));
+    //     buttonsIntermediate[i]->setProperty("flipped", false);
+    //     int row = i / 6;  // Cambiado de 4 a 6 para una matriz de 6x4
+    //     int col = i % 6;  // Cambiado de 4 a 6 para una matriz de 6x4
+
+    //     gameLayoutIntermediate.addWidget(buttonsIntermediate[i], row, col);
+
+    //     QObject::connect(buttonsIntermediate[i], &QPushButton::clicked, [&, i]() {
+    //         if (flippedCountIntermediate < 2 && !buttonsIntermediate[i]->property("flipped").toBool()) {
+    //             long imageIndex = memoryGameIntermediate.get(i);
+    //             buttonsIntermediate[i]->setIcon(QIcon(imagesIntermediate[imageIndex % imagesIntermediate.size()]));
+    //             buttonsIntermediate[i]->setIconSize(QSize(70, 70));
+    //             buttonsIntermediate[i]->setProperty("flipped", true);
+    //             flippedIndicesIntermediate.push_back(i);
+    //             flippedCountIntermediate++;
+
+    //             if (flippedCountIntermediate == 2) {
+    //                 int firstCardIndex = flippedIndicesIntermediate[0];
+    //                 int secondCardIndex = flippedIndicesIntermediate[1];
+    //                 bool match = memoryGameIntermediate.verify(firstCardIndex, secondCardIndex);
+
+
+    //                 if (match) {
+    //                     // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
+    //                     QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
+    //                         buttons[firstCardIndex]->setVisible(false);
+    //                         buttons[secondCardIndex]->setVisible(false);
+    //                         flippedIndices.clear();
+    //                         flippedCount = 0;
+    //                         pairsFound++; // Incrementa el contador de parejas encontradas
+
+    //                         // Verifica si se han encontrado todas las parejas
+    //                         if (pairsFound == images.size()) { // Suponiendo que hay una pareja por imagen
+    //                             // Muestra la ventana de felicitaciones
+    //                             // congratulationsWindow.show();
+    //                             // O cambia a la pantalla de victoria si estás usando un QStackedWidget
+    //                             // stackedWidget.setCurrentIndex(7);
+    //                         }
+    //                     });
+    //                 } else {
+    //                     // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
+    //                     QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
+    //                         buttons[firstCardIndex]->setIcon(QIcon());
+    //                         buttons[firstCardIndex]->setProperty("flipped", false);
+    //                         buttons[secondCardIndex]->setIcon(QIcon());
+    //                         buttons[secondCardIndex]->setProperty("flipped", false);
+    //                         flippedIndices.clear();
+    //                         flippedCount = 0;
+    //                     });
+    //                 }
+    //             }
+    //         }
+    //         // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
+    //         else if (flippedCount == 2) {
+    //             for (auto &button : buttons) {
+    //                 button->setEnabled(false);
+    //             }
+    //             QTimer::singleShot(2000, [&]() {
+    //                 for (auto &button : buttons) {
+    //                     if (button->isVisible()) {
+    //                         button->setEnabled(true);
+    //                     }
+    //                 }
+    //             });
+    //         }
+    //     });
+    // }
+
+    // // Configuración final de la ventana del juego
+    // gameWindowIntermediate.setWindowTitle("Memory Game - Modo Intermedio");
+    // gameWindowIntermediate.resize(640, 480); // Ajusta el tamaño de la ventana según sea necesario
+    // gameWindowIntermediate.show();
+    // // Agregar la ventana del juego intermedioal QStackedWidget
+    // stackedWidget.addWidget(&gameWindowIntermediate); // Añade la ventana del juego al QStackedWidget es la ventana es la ventana 7 
+    
+    // QObject::connect(&buttonIntermedio, &QPushButton::clicked, [&](){
+    //     stackedWidget.setCurrentIndex(7);
+    // });
+
+//////////////////////////////////
 
 
 
@@ -475,7 +642,63 @@ int main(int argc, char *argv[]) {
     // Agregar la ventana del juego al QStackedWidget
     stackedWidget.addWidget(&gameWindow); // Añade la ventana del juego al QStackedWidget
 
+
+
+
+    // Ventana de felicitación
+    QWidget congratulationsWindow;
+    QVBoxLayout *congratulationsLayout = new QVBoxLayout(&congratulationsWindow); // Layout vertical principal para la ventana de felicitación
+
+    // Etiqueta de felicitación
+    QLabel *congratulationsLabel = new QLabel("¡Felicidades, has ganado!");
+    congratulationsLabel->setAlignment(Qt::AlignCenter);
+    congratulationsLabel->setStyleSheet("background: transparent; font-size: 30px; color: white;");
+    congratulationsLayout->addWidget(congratulationsLabel, 0, Qt::AlignCenter); // Alinea la etiqueta al centro
+
+    // Estilo de los botones
+    QString congratulationsButtonStyle = "font-size: 20px; background-color: #4CAF50; border-radius: 10px; color: white; padding: 10px;";
+
+    // Layout horizontal para los botones
+    QHBoxLayout *buttonsLayout = new QHBoxLayout();
+    buttonsLayout->addStretch(); // Empuja los botones hacia el centro
+
+    // Botón para volver a jugar
+    QPushButton *buttonReplay = new QPushButton("Volver a Jugar");
+    buttonReplay->setFixedSize(200, 50);
+    buttonReplay->setStyleSheet(congratulationsButtonStyle);
+    buttonsLayout->addWidget(buttonReplay, 0, Qt::AlignCenter);
+
+    // Botón para salir del juego
+    QPushButton *buttonExit = new QPushButton("Salir del Juego");
+    buttonExit->setFixedSize(200, 50);
+    buttonExit->setStyleSheet(congratulationsButtonStyle);
+    buttonsLayout->addWidget(buttonExit, 0, Qt::AlignCenter);
+
+    buttonsLayout->addStretch(); // Empuja los botones hacia el centro
+
+    // Añadir el layout de botones al layout principal
+    congratulationsLayout->addLayout(buttonsLayout);
+
+    // Conectar el botón de salir con la acción de cerrar la aplicación
+    QObject::connect(buttonExit, &QPushButton::clicked, &QApplication::quit);
+
+    // Conectar el botón de volver a jugar con la acción de mostrar la ventana principal
+    QObject::connect(buttonReplay, &QPushButton::clicked, [&]() {
+        congratulationsWindow.hide(); // Oculta la ventana de felicitaciones
+        stackedWidget.setCurrentIndex(0); // Cambia a la ventana principal en el QStackedWidget
+        // O si tienes una referencia directa a la ventana principal, podrías hacer:
+        // window.show();
+    });
+
+    // Configuración final de la ventana de felicitación
+    congratulationsWindow.setWindowTitle("¡Victoria!");
+    congratulationsWindow.setStyleSheet("background-image: url(images/space.jpg);"); // Asegúrate de que la ruta de la imagen sea correcta
+    congratulationsWindow.resize(1400, 800); // Establece el mismo tamaño que la ventana de instrucciones
+    congratulationsWindow.show();
+
+    stackedWidget.addWidget(&congratulationsWindow); // Añade la ventana del juego al QStackedWidget seria la 7
+
     return app.exec();
-    //return 0; 
+   
 }
 

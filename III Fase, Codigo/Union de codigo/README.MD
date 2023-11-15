@@ -16,3 +16,5 @@
 ## OTROS ASPECTOS 
 - Para evitar complicaciones con las imagenes cada matriz esta ligada a una carpeta propia que contiene las imagenes que se van a usar, por eso existen tres carpetas de imagenes, hay otra la cual es para los fondos de las ventanas. 
 - Hay clases que no estan haciendo nada verificar despues al limpiar y ordenar el codigo 
+# BUGS [Los marcados han sido solucioandos]
+- [X] se pasa a otras ventanas al estar jugando en modo pacificio en diferentes ventanas

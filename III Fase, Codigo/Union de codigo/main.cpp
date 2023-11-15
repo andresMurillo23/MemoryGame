@@ -8,39 +8,28 @@
 #include <QFontDatabase>
 #include <QTimer>
 #include <QDesktopWidget>
-
 #include <QGridLayout>
 #include <QVector>
 #include <QPixmap>
 #include <QIcon>
 #include <random>
-
 #include "Memory.h"
 #include "Game.h"
 
 extern "C" long eleget(long*, int);
-
-
-/**
- * @brief Función principal del programa.
- *
- * @param argc Número de argumentos de línea de comandos.
- * @param argv Argumentos de línea de comandos.
- * @return Retorna un valor entero, el estado de salida de la aplicación.
- */
-
 int main(int argc, char *argv[]) {
-
-    // Listo 
     QApplication app(argc, argv);
-
     QTimer *timer = new QTimer();
 
-    // Cargar la fuente PixelFont
+//+-------------------------------------------------------------------------------------------------+
+//|                                 SE CARGA LA FUENTE DE PIXEL ART                                 |
+//+-------------------------------------------------------------------------------------------------+
     int id = QFontDatabase::addApplicationFont("fonts/PixelFont.ttf");
     QStringList fontFamilies = QFontDatabase::applicationFontFamilies(id);
     if (fontFamilies.isEmpty()) {
+
         qWarning() << "Font not loaded";
+
     } else {
         QString fontFamily = fontFamilies.at(0);
         QFont pixelFont(fontFamily);
@@ -49,22 +38,15 @@ int main(int argc, char *argv[]) {
 
 
     //CREA COSAS IMPORTANTES
-   Game *game; 
-   Memory *m; 
-
-
-
-
+    Game *game; 
+    Memory *m; 
     // Crear un QStackedWidget para contener todas las ventanas
     QStackedWidget stackedWidget;
     stackedWidget.resize(1400, 800);
 
-
-
-
-
-/////////////////////////////////////////////////////
-    // Ventana principal LISTA 
+//+-------------------------------------------------------------------------------------------------+
+//|                              VENTANA DE PRINCIPAL DEL INICIO                                    |
+//+-------------------------------------------------------------------------------------------------+
     QWidget window; 
     QVBoxLayout mainLayout(&window); // Layout vertical principal para la ventana
     mainLayout.setSpacing(5); // Ajusta el espaciado entre los widgets
@@ -95,20 +77,14 @@ int main(int argc, char *argv[]) {
     buttonSalir.setFixedSize(200, 60);
     buttonSalir.setStyleSheet(buttonStyle);
 
-
-
-
-
-
-
-/////////////////////////////////////////////////////
-
-    // Ventana de créditos LISTA 
+//+-------------------------------------------------------------------------------------------------+
+//|                                      VENTANA DE CREDITOS                                        |
+//+-------------------------------------------------------------------------------------------------+
     QWidget creditWindow;
     QVBoxLayout creditLayout(&creditWindow);
 
     creditLayout.addSpacing(180);
-    QLabel creditLabel("CREDITOS \n\n\n Tatiana Paramo Lopez ig: tatsparamo \n\n Isabella Rodriguez Sanchez ig: isaa_rs_\n\n Andres Murillo Murillo ig: andres_murillo_");
+    QLabel creditLabel("CREDITOS \n\n\n Tatiana Paramo Lopez ID: C25795 \n\n Isabella Rodriguez Sanchez ID: C26701 \n\n Andres Murillo Murillo ID: C15424");
     creditLabel.setAlignment(Qt::AlignCenter);
     creditLabel.setStyleSheet("font-size: 24px; background: transparent; color: white;");
     creditLayout.addWidget(&creditLabel);
@@ -133,7 +109,6 @@ int main(int argc, char *argv[]) {
     });
 
 
-
     // Configuración restante de la ventana principal LISTO 
     mainLayout.addSpacing(100);
     mainLayout.addWidget(&buttonJugar, 0, Qt::AlignCenter);
@@ -148,11 +123,9 @@ int main(int argc, char *argv[]) {
     QObject::connect(&buttonSalir, &QPushButton::clicked, &app, &QApplication::quit);
     window.setStyleSheet("background-image: url(images/space.jpg);");
 
-
-
-
-/////////////////////////////////////////////////////
-    // Ventana de instrucciones LISTA 
+//+-------------------------------------------------------------------------------------------------+
+//|                         VENTANA QUE CONTIENE LAS INSTRUCCIONES                                  |
+//+-------------------------------------------------------------------------------------------------+
     QWidget instructionWindow;
     QVBoxLayout instructionLayout(&instructionWindow);
 
@@ -181,12 +154,9 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(0);
     });
 
-
-
-
-
-/////////////////////////////////////////////////////
-    // Ventana de seleccionar modo de juego LISTO 
+//+-------------------------------------------------------------------------------------------------+
+//|                             VENTANA DE SELECCIONAR MODO DE JUEGO                                |
+//+-------------------------------------------------------------------------------------------------+
     QWidget modeSelectWindow;
     QVBoxLayout modeSelectLayout(&modeSelectWindow); // Layout vertical
 
@@ -233,18 +203,9 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(3);
     });
 
-
-
-
-
-
-
-
-
-
-
-//////////////////////////////////////////////////////////
-    // Ventana de selección de dificultad LISTO 
+//+-------------------------------------------------------------------------------------------------+
+//|                       VENTANA DE SELECCIONAR DIFICULTAD PACIFICO                                |
+//+-------------------------------------------------------------------------------------------------+
     QWidget difficultySelectWindow;
     QVBoxLayout difficultySelectLayout(&difficultySelectWindow); // Layout vertical
 
@@ -297,20 +258,11 @@ int main(int argc, char *argv[]) {
     QObject::connect(&buttonMultiplayer, &QPushButton::clicked, showDifficultyWindow);
     QObject::connect(&buttonPacifico2, &QPushButton::clicked, showDifficultyWindow);
     
-    
 
+//+-------------------------------------------------------------------------------------------------+
+//|              No hace nada pero podria ser muy importante despues                                |
+//+-------------------------------------------------------------------------------------------------+
 
-
-
-
-
-
-
-
-
-/////////////////////////////////////////////////////
-// ESTO ES RELATIVAMENTE PROVISIONAL
-    // Acción al seleccionar dificultad 
     auto showEasyWindow = [&]() {
         stackedWidget.setCurrentIndex(4);
         m= new Memory (16); 
@@ -331,15 +283,9 @@ int main(int argc, char *argv[]) {
     QObject::connect(&buttonIntermedio, &QPushButton::clicked, showMedWindow);
     QObject::connect(&buttonDificil, &QPushButton::clicked, showDifWindow);
 
-
-
-    //  connect(ui.miBoton, SIGNAL(buttonClicked()), this, SLOT(miRanura()));
-
-
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-// PRUEBAS CON EL TIMER 
+//+-------------------------------------------------------------------------------------------------+
+//|                               Ventana del timer es provisional                                  |
+//+-------------------------------------------------------------------------------------------------+
 
     // VENTANA DE TIEMPO TIMER PRUEBAS 
     QWidget timerWindow;
@@ -360,55 +306,23 @@ int main(int argc, char *argv[]) {
     timerLayout.setColumnStretch(0, 1);
     timerLayout.setColumnStretch(1, 0);
 
-
-    // 2. Agregar todas las ventanas al QStackedWidget
-    stackedWidget.addWidget(&window);              // Índice 0: Ventana principal
-    stackedWidget.addWidget(&creditWindow);        // Índice 1: Ventana de créditos
-    stackedWidget.addWidget(&instructionWindow);   // Índice 2: Ventana de instrucciones
-    stackedWidget.addWidget(&modeSelectWindow);    // Índice 3: Ventana de seleccionar modo de juego
-    stackedWidget.addWidget(&difficultySelectWindow); // Índice 4: Ventana de seleccionar dificultad
-    stackedWidget.addWidget(&timerWindow);  // Índice 5: Ventana del temporizador
-
+//+-------------------------------------------------------------------------------------------------+
+//|                                      ventanas en el stack                                       |
+//+-------------------------------------------------------------------------------------------------+
+// El orden aca es importante de ir controlandolo ya que se debe considerar que cada indice es el que se debe llamar 
+    stackedWidget.addWidget(&window);                   // Índice 0: Ventana principal
+    stackedWidget.addWidget(&creditWindow);             // Índice 1: Ventana de créditos
+    stackedWidget.addWidget(&instructionWindow);        // Índice 2: Ventana de instrucciones
+    stackedWidget.addWidget(&modeSelectWindow);         // Índice 3: Ventana de seleccionar modo de juego
+    stackedWidget.addWidget(&difficultySelectWindow);   // Índice 4: Ventana de seleccionar dificultad
+    stackedWidget.addWidget(&timerWindow);              // Índice 5: Ventana del temporizador 
     stackedWidget.show();
-
     window.resize(1400, 800);
     window.show();
 
-
-    // // EJEMPLO DE TIMER POR CHAT 
-    // int remainingTime = 60; // 60 segundos = 1 minuto
-
-    // QObject::connect(timer, &QTimer::timeout, [&]() {
-    //     remainingTime--;  // Decrementa el tiempo restante.
-    //     int minutes = remainingTime / 60;
-    //     int seconds = remainingTime % 60;
-
-    //     timerLabel.setText(QString("%1:%2").arg(minutes, 2, 10, QChar('0')).arg(seconds, 2, 10, QChar('0')));
-    //     timerLabel.setStyleSheet("background-color: black; color: white; border: 2px solid white; padding: 35px;"); 
-
-
-    //     if(remainingTime <= 0) {
-    //         timer->stop();  // Detiene el temporizador cuando se acabe el tiempo.
-    //         // Aquí puedes agregar acciones adicionales cuando el tiempo se acabe, si lo deseas.
-    //     }
-    // });
-
-    // timer->start(1000);  // Inicia el temporizador para que se ejecute cada segundo (1000 milisegundos)
-
-    // // QObject::connect(&buttonIntermedio, &QPushButton::clicked, [&](){
-    // //     remainingTime = 60;  // Restablece el tiempo a 60 segundos.
-    // //     timer->start(1000);  // Reinicia el temporizador.
-    // //     stackedWidget.setCurrentIndex(5);  // Muestra la ventana del temporizador.
-    // // });
-
-
-
-
-////////////////////////////////////////////////////////////
-// VENTANA DE MATRIZ RANDOM GENERADA EN INTERFAZ SE DEBE CAMBIAR Y LIGAR A LA MATRIZ GENERADA POR ABAJO 
-    
-    
-    // Ventana del juego para pacifico 
+//+-------------------------------------------------------------------------------------------------+
+//|                            VENTANA DE MODO DE JUEGO FACIL                                       |
+//+-------------------------------------------------------------------------------------------------+
     QWidget gameWindow;
     QGridLayout gameLayout;
     gameWindow.setLayout(&gameLayout);
@@ -478,10 +392,9 @@ int main(int argc, char *argv[]) {
                             pairsFound++; // Incrementa el contador de parejas encontradas
 
                             // Verifica si se han encontrado todas las parejas
-                            if (pairsFound == images.size()) { // Suponiendo que hay una pareja por imagen
+                            if (pairsFound == images.size()) { 
                                 // Muestra la ventana de felicitaciones
-                                //congratulationsWindow.show();
-                                stackedWidget.setCurrentIndex(7);
+                                stackedWidget.setCurrentIndex(9);
                             }
                         });
                     } else {
@@ -518,14 +431,9 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(6); // Asume que el índice 6 es para la ventana del juego
     });
 
-    // Agregar la ventana del juego al QStackedWidget
-    stackedWidget.addWidget(&gameWindow); // Añade la ventana del juego al QStackedWidget
-
-
-
-    ///////////////////////////////////////
-    //Ventana del juego para modo intermedio
-
+//+-------------------------------------------------------------------------------------------------+
+//|                          VENTANA DE MODO DE JUEGO INTERMEDIO                                    |
+//+-------------------------------------------------------------------------------------------------+
     QWidget gameWindowIntermediate;
     QGridLayout gameLayoutIntermediate;
     gameWindowIntermediate.setLayout(&gameLayoutIntermediate);
@@ -587,11 +495,9 @@ int main(int argc, char *argv[]) {
                             pairsFoundIntermediate++; // Incrementa el contador de parejas encontradas
 
                             // Verifica si se han encontrado todas las parejas
-                            if (pairsFoundIntermediate == imagesIntermediate.size() / 2) { // Suponiendo que hay una pareja por imagen
+                            if (pairsFoundIntermediate == imagesIntermediate.size()) {
                                 // Muestra la ventana de felicitaciones
-                                //congratulationsWindow.show();
-                                // O cambia a la pantalla de victoria si estás usando un QStackedWidget
-                                stackedWidget.setCurrentIndex(7);
+                                stackedWidget.setCurrentIndex(9);
                             }
                         });
 
@@ -625,22 +531,18 @@ int main(int argc, char *argv[]) {
         });
     }
 
-    // Configuración final de la ventana del juego
+    // Configuración final de la ventana del juego CREO QUE NO HACE NADA 
     gameWindowIntermediate.setWindowTitle("Memory Game - Modo Intermedio");
     gameWindowIntermediate.resize(640, 480); // Ajusta el tamaño de la ventana según sea necesario
-    gameWindowIntermediate.show();
-    // Agregar la ventana del juego intermedioal QStackedWidget
-    //stackedWidget.addWidget(&gameWindowIntermediate); // Añade la ventana del juego al QStackedWidget es la ventana es la ventana 7 
-    stackedWidget.addWidget(&gameWindowIntermediate); // 
+    gameWindowIntermediate.show(); 
+    
     QObject::connect(&buttonIntermedio, &QPushButton::clicked, [&](){
         stackedWidget.setCurrentIndex(7);
     });
     
-
-//////////////////////////////////
-//  ventana del modo dificil 
-
-
+//+-------------------------------------------------------------------------------------------------+
+//|                             VENTANA DE MODO DE JUEGO DIFICIL                                    |
+//+-------------------------------------------------------------------------------------------------+
     QWidget gameWindowHard;
     QGridLayout gameLayoutHard;
     gameWindowHard.setLayout(&gameLayoutHard);
@@ -704,11 +606,9 @@ int main(int argc, char *argv[]) {
                             pairsFoundIntermediate++; // Incrementa el contador de parejas encontradas
 
                             // Verifica si se han encontrado todas las parejas
-                            if (pairsFoundIntermediate == imagesIntermediate.size() / 2) { // Suponiendo que hay una pareja por imagen
+                            if (pairsFoundIntermediate == 15) { 
                                 // Muestra la ventana de felicitaciones
-                                //congratulationsWindow.show();
-                                // O cambia a la pantalla de victoria si estás usando un QStackedWidget
-                                stackedWidget.setCurrentIndex(7);
+                                stackedWidget.setCurrentIndex(9);
                             }
                         });
 
@@ -741,7 +641,6 @@ int main(int argc, char *argv[]) {
             }
 
 
-            // ... [Manejo de clics en los botones similar al modo intermedio] ...
         });
     }
 
@@ -756,22 +655,11 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(8); // Asumiendo que es la ventana 8
     });
 
-//////////////////////////////
 
 
-
-    // // Conectar el botón "Fácil" para mostrar la ventana del juego
-    // QObject::connect(&buttonFacil, &QPushButton::clicked, [&](){
-    //     stackedWidget.setCurrentIndex(6); // Asume que el índice 6 es para la ventana del juego
-    // });
-
-    // // Agregar la ventana del juego al QStackedWidget
-    // stackedWidget.addWidget(&gameWindow); // Añade la ventana del juego al QStackedWidget
-
-
-
-
-    // Ventana de felicitación
+//+-------------------------------------------------------------------------------------------------+
+//|                                  VENTANA DE FELICITACIONES                                      |
+//+-------------------------------------------------------------------------------------------------+
     QWidget congratulationsWindow;
     QVBoxLayout *congratulationsLayout = new QVBoxLayout(&congratulationsWindow); // Layout vertical principal para la ventana de felicitación
 
@@ -822,21 +710,16 @@ int main(int argc, char *argv[]) {
     congratulationsWindow.resize(1400, 800); // Establece el mismo tamaño que la ventana de instrucciones
     congratulationsWindow.show();
 
-    stackedWidget.addWidget(&congratulationsWindow); // Añade la ventana del juego al QStackedWidget seria la 7
+    
+//+-------------------------------------------------------------------------------------------------+
+//|                                      ventanas en el stack                                       |
+//+-------------------------------------------------------------------------------------------------+
+    stackedWidget.addWidget(&gameWindow); // Indice 6 Añade la ventana del juego al QStackedWidget
+    stackedWidget.addWidget(&gameWindowIntermediate); // indice 7 
+    stackedWidget.addWidget(&gameWindowHard); // Indice 8
+    stackedWidget.addWidget(&congratulationsWindow); // Indice 9 Añade la ventana del juego al QStackedWidget seria la 7
 
-
-
-
-
-
-
-
-
-
-
-
-
-////////////////
+// FIN DEL PROGRAMA 
     return app.exec();
    
 }

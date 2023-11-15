@@ -191,3 +191,6 @@ int Memory::completeMatrix(){
     return result; 
 }
 
+void Memory::resetGame() {
+    fillMatrix(); // Llama a fillMatrix para rellenar la matriz con nuevos valores
+}

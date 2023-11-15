@@ -350,6 +350,19 @@ int main(int argc, char *argv[]) {
     QVector<int> flippedIndices; // Almacena los índices de las cartas volteadas
     int flippedCount = 0; // Cuenta las cartas que se han volteado
 
+    // Función para reiniciar el juego
+    auto resetGame = [&]() {
+        memoryGame.fillMatrix();
+        pairsFound = 0;
+
+        for (auto &button : buttons) {
+            button->setVisible(true);
+            button->setIcon(QIcon());
+            button->setProperty("flipped", false);
+            button->setEnabled(true);
+        }
+    };
+
     for (int i = 0; i < 16; ++i) {
         buttons[i] = new QPushButton(&gameWindow); // Asegúrate de crear el botón con 'new'
         buttons[i]->setFixedSize(100, 100);
@@ -394,6 +407,7 @@ int main(int argc, char *argv[]) {
                             // Verifica si se han encontrado todas las parejas
                             if (pairsFound == images.size()) { 
                                 // Muestra la ventana de felicitaciones
+                                resetGame();
                                 stackedWidget.setCurrentIndex(9);
                             }
                         });
@@ -457,6 +471,19 @@ int main(int argc, char *argv[]) {
     QVector<QPushButton*> buttonsIntermediate(24);
     QVector<int> flippedIndicesIntermediate; // Almacena los índices de las cartas volteadas en modo intermedio
     int flippedCountIntermediate = 0; // Cuenta las cartas que se han volteado en modo intermedio
+    
+    // Función para reiniciar el juego en modo intermedio
+    auto resetGameIntermediate = [&]() {
+        memoryGameIntermediate.fillMatrix(); // Reinicia la matriz
+        pairsFoundIntermediate = 0;
+
+        for (auto &button : buttonsIntermediate) {
+            button->setVisible(true);
+            button->setIcon(QIcon());
+            button->setProperty("flipped", false);
+            button->setEnabled(true);
+        }
+    };
 
     for (int i = 0; i < 24; ++i) {
         
@@ -498,6 +525,7 @@ int main(int argc, char *argv[]) {
                             if (pairsFoundIntermediate == imagesIntermediate.size()) {
                                 // Muestra la ventana de felicitaciones
                                 stackedWidget.setCurrentIndex(9);
+                                resetGameIntermediate();
                             }
                         });
 
@@ -567,6 +595,18 @@ int main(int argc, char *argv[]) {
     QVector<int> flippedIndicesHard;
     int flippedCountHard = 0;
 
+    auto resetGameHard = [&]() {
+        memoryGameHard.fillMatrix(); // Reinicia la matriz
+        pairsFoundHard = 0;
+
+        for (auto &button : buttonsHard) {
+            button->setVisible(true);
+            button->setIcon(QIcon());
+            button->setProperty("flipped", false);
+            button->setEnabled(true);
+        }
+    };
+
     for (int i = 0; i < 30; ++i) {
         buttonsHard[i] = new QPushButton();
         buttonsHard[i]->setFixedSize(80, 80);
@@ -609,6 +649,7 @@ int main(int argc, char *argv[]) {
                             if (pairsFoundIntermediate == 15) { 
                                 // Muestra la ventana de felicitaciones
                                 stackedWidget.setCurrentIndex(9);
+                                resetGameHard();
                             }
                         });
 
@@ -654,8 +695,6 @@ int main(int argc, char *argv[]) {
     QObject::connect(&buttonDificil, &QPushButton::clicked, [&](){
         stackedWidget.setCurrentIndex(8); // Asumiendo que es la ventana 8
     });
-
-
 
 //+-------------------------------------------------------------------------------------------------+
 //|                                  VENTANA DE FELICITACIONES                                      |
@@ -710,7 +749,6 @@ int main(int argc, char *argv[]) {
     congratulationsWindow.resize(1400, 800); // Establece el mismo tamaño que la ventana de instrucciones
     congratulationsWindow.show();
 
-    
 //+-------------------------------------------------------------------------------------------------+
 //|                                      ventanas en el stack                                       |
 //+-------------------------------------------------------------------------------------------------+
@@ -719,8 +757,7 @@ int main(int argc, char *argv[]) {
     stackedWidget.addWidget(&gameWindowHard); // Indice 8
     stackedWidget.addWidget(&congratulationsWindow); // Indice 9 Añade la ventana del juego al QStackedWidget seria la 7
 
-// FIN DEL PROGRAMA 
+    // FIN DEL PROGRAMA 
     return app.exec();
    
 }
-

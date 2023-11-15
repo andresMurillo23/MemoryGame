@@ -19,7 +19,7 @@
       long verify(int,int);    // Verify game cards
       void fillMatrix(); 
       int completeMatrix();
-      
+      void resetGame();
 
 
       long getElement(int);

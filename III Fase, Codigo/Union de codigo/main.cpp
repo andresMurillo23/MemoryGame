@@ -989,6 +989,351 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(11); // Asume que el índice 6 es para la ventana del juego
     });
 
+
+
+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                       VENTANA DE MODO DE JUEGO INTERMEDIO MULTIJUGADOR                          |
+    //+-------------------------------------------------------------------------------------------------+
+
+    QWidget gameWindowMultiplayerIntermediate;
+    QVBoxLayout mainLayoutMulIntermediate;
+    QGridLayout gameMultiplayerLayoutIntermediate;
+
+    gameMultiplayerLayoutIntermediate.setVerticalSpacing(50);
+    gameMultiplayerLayoutIntermediate.setContentsMargins(10, 10, 10, 10);
+
+    QLabel currentPlayerLabelIntermediate("TURNO DEL JUGADOR 1");
+    currentPlayerLabelIntermediate.setAlignment(Qt::AlignCenter);
+    currentPlayerLabelIntermediate.setStyleSheet("font-size: 40px; color: white;");
+    mainLayoutMulIntermediate.addWidget(&currentPlayerLabelIntermediate);
+
+    mainLayoutMulIntermediate.addLayout(&gameMultiplayerLayoutIntermediate);
+    gameWindowMultiplayerIntermediate.setLayout(&mainLayoutMulIntermediate);
+    gameWindowMultiplayerIntermediate.setStyleSheet("background-image: url(images/space.jpg);");
+
+    int currentPlayerIntermediate = 1;
+    int scorePlayer1Intermediate = 0, scorePlayer2Intermediate = 0;
+
+    Memory memoryGameMulIntermediate(24); // 6x4 matriz
+    int pairsFoundMulIntermediate = 0;
+
+    QVector<QPixmap> imagesMulIntermediate;
+
+    for (int i = 1; i <= 12; ++i) {
+        
+        QPixmap pixmap(QString("path2/image%1.jpg").arg(i));
+
+        if (pixmap.isNull()) {
+
+            qDebug() << "Failed to load image:" << i;
+        }
+
+        imagesMulIntermediate.push_back(pixmap);
+    }
+
+    QVector<QPushButton*> buttonsMulIntermediate(24);
+    QVector<int> flippedIndicesMulIntermediate;
+    int flippedCountMulIntermediate = 0;
+
+    auto resetGameMulIntermediate = [&]() {
+        memoryGameMulIntermediate.fillMatrix();
+        pairsFoundMulIntermediate = 0;
+        scorePlayer1Intermediate = 0;
+        scorePlayer2Intermediate = 0;
+
+        for (auto &button : buttonsMulIntermediate) {
+            button->setVisible(true);
+            button->setIcon(QIcon());
+            button->setProperty("flipped", false);
+            button->setEnabled(true);
+        }
+    };
+
+    ///// SUBVENTANA PARA MOSTRAR GANADORES 
+
+    QWidget resultWindowInterMulti;
+    resultWindowInterMulti.setStyleSheet("background-image: url(images/space.jpg); background-repeat: no-repeat; background-position: center;");
+
+    QVBoxLayout resultInterMulLayout;
+    resultWindowInterMulti.setLayout(&resultInterMulLayout);
+
+    QLabel *resulInterMultLabel = new QLabel;
+    resulInterMultLabel->setAlignment(Qt::AlignCenter);
+    resulInterMultLabel->setStyleSheet("font-size: 80px; color: white; background-color: transparent;");
+    resultInterMulLayout.addWidget(resulInterMultLabel);
+
+    ///////////
+
+
+
+
+
+    for (int i = 0; i < 24; ++i) {
+        buttonsMulIntermediate[i] = new QPushButton(&gameWindowMultiplayerIntermediate);
+        buttonsMulIntermediate[i]->setFixedSize(80, 80);
+        buttonsMulIntermediate[i]->setStyleSheet("background-color: black;");
+        buttonsMulIntermediate[i]->setIconSize(QSize(70, 70));
+        buttonsMulIntermediate[i]->setProperty("flipped", false);
+        int row = i / 6 + 1;
+        int col = i % 6;
+        gameMultiplayerLayoutIntermediate.addWidget(buttonsMulIntermediate[i], row, col);
+
+        QObject::connect(buttonsMulIntermediate[i], &QPushButton::clicked, [&, i]() {
+            if (flippedCountMulIntermediate < 2 && !buttonsMulIntermediate[i]->property("flipped").toBool()) {
+                // Muestra la imagen
+                long imageIndex = memoryGameMulIntermediate.get(i);
+                buttonsMulIntermediate[i]->setIcon(QIcon(imagesMulIntermediate[imageIndex % imagesMulIntermediate.size()]));
+                buttonsMulIntermediate[i]->setIconSize(QSize(90, 90));
+                buttonsMulIntermediate[i]->setProperty("flipped", true);
+                flippedIndicesMulIntermediate.push_back(i);
+                flippedCountMulIntermediate++;
+
+                // Si hay dos cartas volteadas, verifica si hacen match
+                if (flippedCountMulIntermediate == 2) {
+                    int firstCardIndex = flippedIndicesMulIntermediate[0];
+                    int secondCardIndex = flippedIndicesMulIntermediate[1];
+
+                    // Verifica si las dos cartas seleccionadas hacen match
+                    bool match = memoryGameMulIntermediate.verify(firstCardIndex, secondCardIndex);
+
+                    if (match) {
+                        // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
+                        QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
+                            buttonsMulIntermediate[firstCardIndex]->setVisible(false);
+                            buttonsMulIntermediate[secondCardIndex]->setVisible(false);
+                            flippedIndicesMulIntermediate.clear();
+                            flippedCountMulIntermediate = 0;
+                            pairsFoundMulIntermediate++; // Incrementa el contador de parejas encontradas
+
+                            // Incrementa el puntaje del jugador actual
+                            if (currentPlayerIntermediate == 1) scorePlayer1++;
+                            else scorePlayer2++;
+
+                            // Cambiar jugador
+                            currentPlayerIntermediate = (currentPlayerIntermediate == 1) ? 2 : 1;
+                            currentPlayerLabelIntermediate.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayer));
+
+                            // Verifica si se han encontrado todas las parejas
+                            if (pairsFoundMulIntermediate == imagesMulIntermediate.size()) { // Ajuste para 24 cartas
+                                QString winnerMessage;
+                                if (scorePlayer1 > scorePlayer2) winnerMessage = "¡JUGADOR 1 HA GANADO!";
+                                else if (scorePlayer2 > scorePlayer1) winnerMessage = "¡JUGADOR 2 HA GANADO!";
+                                else winnerMessage = "¡EMPATE!";
+
+                                resulInterMultLabel->setText(winnerMessage);
+                                stackedWidget.setCurrentIndex(14); // Cambiar a la ventana de resultados
+
+                                // Cambiar a la ventana de felicitaciones después de unos segundos
+                                QTimer::singleShot(1500, [&](){ 
+                                    stackedWidget.setCurrentIndex(9); // Cambiar a la ventana de felicitaciones
+                                    resetGameMulIntermediate();
+                                });
+                            }
+                        });
+                    } else {
+                        // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
+                        QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
+                            buttonsMulIntermediate[firstCardIndex]->setIcon(QIcon());
+                            buttonsMulIntermediate[firstCardIndex]->setProperty("flipped", false);
+                            buttonsMulIntermediate[secondCardIndex]->setIcon(QIcon());
+                            buttonsMulIntermediate[secondCardIndex]->setProperty("flipped", false);
+                            flippedIndicesMulIntermediate.clear();
+                            flippedCountMulIntermediate = 0;
+                            currentPlayerIntermediate = (currentPlayerIntermediate == 1) ? 2 : 1;
+                            currentPlayerLabelIntermediate.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayerIntermediate));
+                        });
+                    }
+                }
+            }
+
+            // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
+            else if (flippedCountMulIntermediate == 2) {
+                for (auto &button : buttonsMulIntermediate) {
+                    button->setEnabled(false);
+                }
+                QTimer::singleShot(2000, [&]() {
+                    for (auto &button : buttonsMulIntermediate) {
+                        if (button->isVisible()) {
+                            button->setEnabled(true);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    // Conectar el botón "Fácil" para mostrar la ventana del juego
+    QObject::connect(&buttonIntermedioMultiplayer, &QPushButton::clicked, [&](){
+        stackedWidget.setCurrentIndex(13); // Asume que el índice 6 es para la ventana del juego
+    });
+
+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                       VENTANA DE MODO DE JUEGO DIFÍCIL MULTIJUGADOR                             |
+    //+-------------------------------------------------------------------------------------------------+
+
+    QWidget gameWindowMultiplayerHard;
+    QVBoxLayout mainLayoutMulHard;
+    QGridLayout gameMultiplayerLayoutHard;
+
+    gameMultiplayerLayoutHard.setVerticalSpacing(50);
+    gameMultiplayerLayoutHard.setContentsMargins(10, 10, 10, 10);
+
+    QLabel currentPlayerLabelHard("TURNO DEL JUGADOR 1");
+    currentPlayerLabelHard.setAlignment(Qt::AlignCenter);
+    currentPlayerLabelHard.setStyleSheet("font-size: 40px; color: white;");
+    mainLayoutMulHard.addWidget(&currentPlayerLabelHard);
+
+    mainLayoutMulHard.addLayout(&gameMultiplayerLayoutHard);
+    gameWindowMultiplayerHard.setLayout(&mainLayoutMulHard);
+    gameWindowMultiplayerHard.setStyleSheet("background-image: url(images/space.jpg);");
+
+    int currentPlayerHard = 1;
+    int scorePlayer1Hard = 0, scorePlayer2Hard = 0;
+
+    Memory memoryGameMulHard(30); // 5x6 matriz
+    int pairsFoundMulHard = 0;
+
+    QVector<QPixmap> imagesMulHard;
+
+    for (int i = 1; i <= 15; ++i) {
+        QPixmap pixmap(QString("path3/image%1.jpg").arg(i));
+        if (pixmap.isNull()) {
+            qDebug() << "Failed to load image:" << i;
+        }
+        imagesMulHard.push_back(pixmap);
+    }
+
+    QVector<QPushButton*> buttonsMulHard(30);
+    QVector<int> flippedIndicesMulHard;
+    int flippedCountMulHard = 0;
+
+    auto resetGameMulHard = [&]() {
+        memoryGameMulHard.fillMatrix();
+        pairsFoundMulHard = 0;
+        scorePlayer1Hard = 0;
+        scorePlayer2Hard = 0;
+
+        for (auto &button : buttonsMulHard) {
+            button->setVisible(true);
+            button->setIcon(QIcon());
+            button->setProperty("flipped", false);
+            button->setEnabled(true);
+        }
+    };
+
+    // Subventana para mostrar ganadores
+    QWidget resultWindowHardMulti;
+    resultWindowHardMulti.setStyleSheet("background-image: url(images/space.jpg); background-repeat: no-repeat; background-position: center;");
+
+    QVBoxLayout resultHardMulLayout;
+    resultWindowHardMulti.setLayout(&resultHardMulLayout);
+
+    QLabel *resultHardMultLabel = new QLabel;
+    resultHardMultLabel->setAlignment(Qt::AlignCenter);
+    resultHardMultLabel->setStyleSheet("font-size: 80px; color: white; background-color: transparent;");
+    resultHardMulLayout.addWidget(resultHardMultLabel);
+
+    for (int i = 0; i < 30; ++i) {
+        buttonsMulHard[i] = new QPushButton(&gameWindowMultiplayerHard);
+        buttonsMulHard[i]->setFixedSize(80, 80);
+        buttonsMulHard[i]->setStyleSheet("background-color: black;");
+        buttonsMulHard[i]->setIconSize(QSize(70, 70));
+        buttonsMulHard[i]->setProperty("flipped", false);
+        int row = i / 6;
+        int col = i % 6;
+        gameMultiplayerLayoutHard.addWidget(buttonsMulHard[i], row, col);
+
+        QObject::connect(buttonsMulHard[i], &QPushButton::clicked, [&, i]() {
+            if (flippedCountMulHard < 2 && !buttonsMulHard[i]->property("flipped").toBool()) {
+                // Muestra la imagen
+                long imageIndex = memoryGameMulHard.get(i);
+                buttonsMulHard[i]->setIcon(QIcon(imagesMulHard[imageIndex % imagesMulHard.size()]));
+                buttonsMulHard[i]->setIconSize(QSize(70, 70));
+                buttonsMulHard[i]->setProperty("flipped", true);
+                flippedIndicesMulHard.push_back(i);
+                flippedCountMulHard++;
+
+                // Si hay dos cartas volteadas, verifica si hacen match
+                if (flippedCountMulHard == 2) {
+                    int firstCardIndex = flippedIndicesMulHard[0];
+                    int secondCardIndex = flippedIndicesMulHard[1];
+
+                    // Verifica si las dos cartas seleccionadas hacen match
+                    bool match = memoryGameMulHard.verify(firstCardIndex, secondCardIndex);
+
+                    if (match) {
+                        // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
+                        QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
+                            buttonsMulHard[firstCardIndex]->setVisible(false);
+                            buttonsMulHard[secondCardIndex]->setVisible(false);
+                            flippedIndicesMulHard.clear();
+                            flippedCountMulHard = 0;
+                            pairsFoundMulHard++; // Incrementa el contador de parejas encontradas
+
+                            // Incrementa el puntaje del jugador actual
+                            if (currentPlayerHard == 1) scorePlayer1Hard++;
+                            else scorePlayer2Hard++;
+
+                            // Cambiar jugador
+                            currentPlayerHard = (currentPlayerHard == 1) ? 2 : 1;
+                            currentPlayerLabelHard.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayerHard));
+
+                            // Verifica si se han encontrado todas las parejas
+                            if (pairsFoundMulHard == 15) {
+                                QString winnerMessage;
+                                if (scorePlayer1Hard > scorePlayer2Hard) winnerMessage = "¡JUGADOR 1 HA GANADO!";
+                                else if (scorePlayer2Hard > scorePlayer1Hard) winnerMessage = "¡JUGADOR 2 HA GANADO!";
+                                else winnerMessage = "¡EMPATE!";
+
+                                resultHardMultLabel->setText(winnerMessage);
+                                stackedWidget.setCurrentIndex(16); // Cambiar a la ventana de resultados
+
+                                // Cambiar a la ventana de felicitaciones después de unos segundos
+                                QTimer::singleShot(1500, [&](){ 
+                                    stackedWidget.setCurrentIndex(9); // Cambiar a la ventana de felicitaciones
+                                    resetGameMulHard();
+                                });
+                            }
+                        });
+                    } else {
+                        // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
+                        QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
+                            buttonsMulHard[firstCardIndex]->setIcon(QIcon());
+                            buttonsMulHard[firstCardIndex]->setProperty("flipped", false);
+                            buttonsMulHard[secondCardIndex]->setIcon(QIcon());
+                            buttonsMulHard[secondCardIndex]->setProperty("flipped", false);
+                            flippedIndicesMulHard.clear();
+                            flippedCountMulHard = 0;
+                            currentPlayerHard = (currentPlayerHard == 1) ? 2 : 1;
+                            currentPlayerLabelHard.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayerHard));
+                        });
+                    }
+                }
+            }
+
+            // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
+            else if (flippedCountMulHard == 2) {
+                for (auto &button : buttonsMulHard) {
+                    button->setEnabled(false);
+                }
+                QTimer::singleShot(2000, [&]() {
+                    for (auto &button : buttonsMulHard) {
+                        if (button->isVisible()) {
+                            button->setEnabled(true);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    // Conectar el botón "Difícil" para mostrar la ventana del juego
+    QObject::connect(&buttonDificilMultiplayer, &QPushButton::clicked, [&](){
+        stackedWidget.setCurrentIndex(15); // Asume que el índice 15 es para la ventana del juego difícil
+    });
+
 //+-------------------------------------------------------------------------------------------------+
 //|                                      ventanas en el stack                                       |
 //+-------------------------------------------------------------------------------------------------+
@@ -998,8 +1343,15 @@ int main(int argc, char *argv[]) {
     stackedWidget.addWidget(&congratulationsWindow); // Indice 9 Añade la ventana del juego al QStackedWidget seria la 7
     stackedWidget.addWidget(&difficultySelectMultiplayerWindow); // indice 10
     stackedWidget.addWidget(&gameWindowMultiplayer); //indice 11
-    //stackedWidget->addWidget(resultLabel); // Asumiendo que el índice 12 es para la ventana de resultados de modo dificil
-stackedWidget.addWidget(&resultWindow);
+    //stackedWidget->addWidget(resultLabel);
+    stackedWidget.addWidget(&resultWindow); // indice 12
+
+    stackedWidget.addWidget(&gameWindowMultiplayerIntermediate); // indice 13
+    stackedWidget.addWidget(&resultWindowInterMulti); // indice 14
+
+    stackedWidget.addWidget(&gameWindowMultiplayerHard); // indice 15 
+    stackedWidget.addWidget(&resultWindowHardMulti); // indice 16
+
     // FIN DEL PROGRAMA 
     return app.exec();
    

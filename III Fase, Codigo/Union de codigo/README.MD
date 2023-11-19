@@ -18,3 +18,8 @@
 - Hay clases que no estan haciendo nada verificar despues al limpiar y ordenar el codigo 
 # BUGS [Los marcados han sido solucioandos]
 - [X] se pasa a otras ventanas al estar jugando en modo pacificio en diferentes ventanas
+
+
+Acordarme de revisar el modo de juego difcil que no enviaba a la ventana de felicitaciones
+
+bug de que al regresar no funciona nada de los botones 

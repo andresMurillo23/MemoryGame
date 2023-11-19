@@ -263,7 +263,9 @@ int main(int argc, char *argv[]) {
     QObject::connect(&buttonMultiplayer, &QPushButton::clicked, [&](){
         stackedWidget.setCurrentIndex(10);
     });
-    QObject::connect(&buttonPacifico2, &QPushButton::clicked, showDifficultyWindow);
+    QObject::connect(&buttonPacifico2, &QPushButton::clicked, [&](){
+        stackedWidget.setCurrentIndex(17);
+    });
     
 
 //+-------------------------------------------------------------------------------------------------+
@@ -800,12 +802,6 @@ int main(int argc, char *argv[]) {
     });
 
 
-
-
-
-
-
-
 //+-------------------------------------------------------------------------------------------------+
 //|                       VENTANA DE MODO DE JUEGO FACIL MULTIJUGADOR                               |
 //+-------------------------------------------------------------------------------------------------+
@@ -1334,6 +1330,356 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(15); // Asume que el índice 15 es para la ventana del juego difícil
     });
 
+
+
+
+
+
+
+
+
+
+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                 VENTANA DE SELECCIONAR DIFICULTAD PARA MODO COMPETITIVO                         |
+    //+-------------------------------------------------------------------------------------------------+
+    QWidget difficultySelectCompetitiveWindow;
+    QVBoxLayout difficultySelectCompetitiveLayout(&difficultySelectCompetitiveWindow); // Layout vertical
+
+    difficultySelectCompetitiveLayout.addSpacing(180);
+    difficultySelectCompetitiveLayout.setSpacing(5);
+
+    // Etiqueta
+    QLabel difficultySelectCompetitiveLabel("SELECCIONE LA DIFICULTAD PARA COMPETITIVO");
+    difficultySelectCompetitiveLabel.setAlignment(Qt::AlignCenter);
+    difficultySelectCompetitiveLabel.setStyleSheet("background: transparent; font-size: 45px; color: white;");
+    difficultySelectCompetitiveLayout.addWidget(&difficultySelectCompetitiveLabel);
+
+    // Botones de selección de dificultad para competitivo
+    QPushButton buttonFacilCompetitive("Facil");
+    buttonFacilCompetitive.setFixedSize(200, 60);
+    buttonFacilCompetitive.setStyleSheet(buttonStyle);
+    difficultySelectCompetitiveLayout.addWidget(&buttonFacilCompetitive, 0, Qt::AlignCenter);
+
+    QPushButton buttonIntermedioCompetitive("Intermedio");
+    buttonIntermedioCompetitive.setFixedSize(200, 60);
+    buttonIntermedioCompetitive.setStyleSheet(buttonStyle);
+    difficultySelectCompetitiveLayout.addWidget(&buttonIntermedioCompetitive, 0, Qt::AlignCenter);
+
+    QPushButton buttonDificilCompetitive("Dificil");
+    buttonDificilCompetitive.setFixedSize(200, 60);
+    buttonDificilCompetitive.setStyleSheet(buttonStyle);
+    difficultySelectCompetitiveLayout.addWidget(&buttonDificilCompetitive, 0, Qt::AlignCenter);
+
+    QPushButton buttonDifficultyCompetitiveSalir("Regresar");
+    buttonDifficultyCompetitiveSalir.setFixedSize(200, 60);
+    buttonDifficultyCompetitiveSalir.setStyleSheet(buttonStyle);
+    difficultySelectCompetitiveLayout.addWidget(&buttonDifficultyCompetitiveSalir, 0, Qt::AlignCenter);
+    difficultySelectCompetitiveLayout.addStretch();
+
+    difficultySelectCompetitiveWindow.setStyleSheet("background-image: url(images/space.jpg);");
+    difficultySelectCompetitiveWindow.resize(1400, 800);
+
+    // Conexiones de los botones
+    QObject::connect(&buttonDifficultyCompetitiveSalir, &QPushButton::clicked, [&](){
+        difficultySelectCompetitiveWindow.hide();
+        // Asumiendo que existe una ventana de selección de modo
+        modeSelectWindow.show(); 
+    });
+
+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                            VENTANA DE MODO FACIL COMPETITIVO                                    |
+    //+-------------------------------------------------------------------------------------------------+
+    QWidget gameWindowCompetitive;
+    QGridLayout gameLayoutCompetitive(&gameWindowCompetitive);
+    gameWindowCompetitive.setStyleSheet("background-image: url(images/space.jpg);");
+    // se ajustan los margenes
+    gameLayoutCompetitive.setVerticalSpacing(75);
+    gameLayoutCompetitive.setContentsMargins(10, 10, 10, 10);
+
+    // Cronómetro
+    //QLabel timerLabelCompetitive("TIME : 30");
+    QLabel timerLabelCompetitive("TIME : 30");
+    timerLabelCompetitive.setAlignment(Qt::AlignCenter);
+    timerLabelCompetitive.setStyleSheet("font-size: 40px; color: white; background-color: transparent;");
+    gameLayoutCompetitive.addWidget(&timerLabelCompetitive, 0, 0, 1, 4, Qt::AlignCenter);
+
+    // Subventana para mostrar resultados
+    QWidget resultWindowCompetitive;
+    resultWindowCompetitive.setStyleSheet("background-image: url(images/space.jpg);"); // Aplica el mismo fondo
+    QVBoxLayout resultLayoutCompetitive(&resultWindowCompetitive);
+    QLabel resultLabelCompetitive;
+    resultLabelCompetitive.setAlignment(Qt::AlignCenter);
+    resultLabelCompetitive.setStyleSheet("font-size: 40px; color: white;");
+    resultLayoutCompetitive.addWidget(&resultLabelCompetitive);
+
+
+    QTimer timerCompetitive;
+    timerCompetitive.setInterval(1000);
+    int timeLeftCompetitive = 30;
+    int pairsFoundCompetitive = 0;
+    // Crear botones para el juego
+    QVector<QPushButton*> buttonsCompetitive(16); // Ajusta el número de botones según tu juego
+    QVector<int> flippedIndicesCompetitive;
+    int flippedCountCompetitive = 0;
+    
+    auto resetGameCompetitive = [&]() {
+        memoryGame.fillMatrix(); // Suponiendo que memoryGame es tu instancia de la clase Memory
+        timeLeftCompetitive = 30; // Restablece el tiempo
+        timerLabelCompetitive.setText("TIME : 30"); // Restablece el texto del cronómetro
+        pairsFoundCompetitive = 0; // Restablece el contador de parejas encontradas
+
+        for (auto &button : buttonsCompetitive) {
+            button->setVisible(true);
+            button->setIcon(QIcon());
+            button->setProperty("flipped", false);
+            button->setEnabled(true);
+        }
+    };
+
+    QObject::connect(&timerCompetitive, &QTimer::timeout, [&]() {
+        timeLeftCompetitive--;
+        timerLabelCompetitive.setText(QString("TIME : %1").arg(timeLeftCompetitive));
+
+        if (timeLeftCompetitive == 0) {
+            timerCompetitive.stop();
+            resultLabelCompetitive.setText(QString("Parejas encontradas: %1").arg(pairsFoundCompetitive));
+            stackedWidget.setCurrentIndex(19); // Cambia a la ventana de resultados
+
+            // Cambiar a la ventana de felicitaciones después de 3 segundos
+            QTimer::singleShot(3000, [&](){ 
+                resetGameCompetitive();
+                stackedWidget.setCurrentIndex(9);
+                
+            });
+        }
+    });
+
+    timerCompetitive.start();
+
+
+    for (int i = 0; i < 16; ++i) {
+        buttonsCompetitive[i] = new QPushButton(&gameWindowCompetitive);
+        buttonsCompetitive[i]->setFixedSize(100, 100);
+        buttonsCompetitive[i]->setStyleSheet("background-color: black;");
+        buttonsCompetitive[i]->setIconSize(QSize(90, 90));
+        buttonsCompetitive[i]->setProperty("flipped", false);
+        int row = i / 4;
+        int col = i % 4;
+        gameLayoutCompetitive.addWidget(buttonsCompetitive[i], row + 1, col); // +1 para dejar espacio para el cronómetro
+
+        // Conectar el evento clicked a una función lambda
+        QObject::connect(buttonsCompetitive[i], &QPushButton::clicked, [&, i]() {
+            if (flippedCountCompetitive < 2 && !buttonsCompetitive[i]->property("flipped").toBool()) {
+                // Muestra la imagen
+                long imageIndex = memoryGameMulIntermediate.get(i);
+                buttonsCompetitive[i]->setIcon(QIcon(images[imageIndex % images.size()]));
+                buttonsCompetitive[i]->setIconSize(QSize(90, 90));
+                buttonsCompetitive[i]->setProperty("flipped", true);
+                flippedIndicesCompetitive.push_back(i);
+                flippedCountCompetitive++;
+
+                // Si hay dos cartas volteadas, verifica si hacen match
+                if (flippedCountCompetitive == 2) {
+                    int firstCardIndex = flippedIndicesCompetitive[0];
+                    int secondCardIndex = flippedIndicesCompetitive[1];
+
+                    // Verifica si las dos cartas seleccionadas hacen match
+                    bool match = memoryGame.verify(firstCardIndex, secondCardIndex);
+
+                    if (match) {
+                        // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
+                        QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
+                            buttonsCompetitive[firstCardIndex]->setVisible(false);
+                            buttonsCompetitive[secondCardIndex]->setVisible(false);
+                            flippedIndicesCompetitive.clear();
+                            flippedCountCompetitive = 0;
+                            pairsFoundCompetitive++; // Incrementa el contador de parejas encontradas
+                        });
+                    } else {
+                        // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
+                        QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
+                            buttonsCompetitive[firstCardIndex]->setIcon(QIcon());
+                            buttonsCompetitive[firstCardIndex]->setProperty("flipped", false);
+                            buttonsCompetitive[secondCardIndex]->setIcon(QIcon());
+                            buttonsCompetitive[secondCardIndex]->setProperty("flipped", false);
+                            flippedIndicesCompetitive.clear();
+                            flippedCountCompetitive = 0;
+                        });
+                    }
+                }
+            }
+            // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
+            else if (flippedCountCompetitive == 2) {
+                for (auto &button : buttonsCompetitive) {
+                    button->setEnabled(false);
+                }
+                QTimer::singleShot(800, [&]() {
+                    for (auto &button : buttonsCompetitive) {
+                        if (button->isVisible()) {
+                            button->setEnabled(true);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    QObject::connect(&buttonFacilCompetitive, &QPushButton::clicked, [&](){
+        stackedWidget.setCurrentIndex(18); // Asume que el índice 18 es para la ventana del juego fácil
+        timeLeftCompetitive = 30; // Restablece el tiempo cada vez que se inicia el juego
+        timerLabelCompetitive.setText("TIME : 30"); // Restablece el texto del cronómetro
+        timerCompetitive.start(); // Inicia el temporizador aqu
+    });
+
+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                            VENTANA DE MODO INTERMEDIO COMPETITIVO                               |
+    //+-------------------------------------------------------------------------------------------------+
+
+    QWidget gameWindowCompetitiveIntermediate;
+    QGridLayout gameLayoutCompetitiveIntermediate(&gameWindowCompetitiveIntermediate);
+    gameWindowCompetitiveIntermediate.setStyleSheet("background-image: url(images/space.jpg);");
+    // se ajustan los margenes
+    gameLayoutCompetitiveIntermediate.setVerticalSpacing(75);
+    gameLayoutCompetitiveIntermediate.setContentsMargins(10, 10, 10, 10);
+
+    // Cronómetro
+    QLabel timerLabelCompetitiveIntermediate("TIME : 80");
+    timerLabelCompetitiveIntermediate.setAlignment(Qt::AlignCenter);
+    timerLabelCompetitiveIntermediate.setStyleSheet("font-size: 40px; color: white; background-color: transparent;");
+    gameLayoutCompetitiveIntermediate.addWidget(&timerLabelCompetitiveIntermediate, 0, 0, 1, 4, Qt::AlignCenter);
+
+    // Subventana para mostrar resultados
+    QWidget resultWindowCompetitiveIntermediate;
+    resultWindowCompetitiveIntermediate.setStyleSheet("background-image: url(images/space.jpg);");
+    QVBoxLayout resultLayoutCompetitiveIntermediate(&resultWindowCompetitiveIntermediate);
+    QLabel resultLabelCompetitiveIntermediate;
+    resultLabelCompetitiveIntermediate.setAlignment(Qt::AlignCenter);
+    resultLabelCompetitiveIntermediate.setStyleSheet("font-size: 40px; color: white;");
+    resultLayoutCompetitiveIntermediate.addWidget(&resultLabelCompetitiveIntermediate);
+
+    QTimer timerCompetitiveIntermediate;
+    timerCompetitiveIntermediate.setInterval(1000);
+    int timeLeftCompetitiveIntermediate = 80;
+    int pairsFoundCompetitiveIntermediate = 0;
+    // Crear botones para el juego
+    QVector<QPushButton*> buttonsCompetitiveIntermediate(24); // 6x4 = 24 botones
+    QVector<int> flippedIndicesCompetitiveIntermediate;
+    int flippedCountCompetitiveIntermediate = 0;
+
+    auto resetGameCompetitiveIntermediate = [&]() {
+        memoryGame.fillMatrix(); // Ajusta según tu implementación
+        timeLeftCompetitiveIntermediate = 80;
+        timerLabelCompetitiveIntermediate.setText("TIME : 80");
+        pairsFoundCompetitiveIntermediate = 0;
+
+        for (auto &button : buttonsCompetitiveIntermediate) {
+            button->setVisible(true);
+            button->setIcon(QIcon());
+            button->setProperty("flipped", false);
+            button->setEnabled(true);
+        }
+        
+    };
+
+    QObject::connect(&timerCompetitiveIntermediate, &QTimer::timeout, [&]() {
+        timeLeftCompetitiveIntermediate--;
+        timerLabelCompetitiveIntermediate.setText(QString("TIME : %1").arg(timeLeftCompetitiveIntermediate));
+
+        if (timeLeftCompetitiveIntermediate == 0) {
+            timerCompetitiveIntermediate.stop();
+            resultLabelCompetitiveIntermediate.setText(QString("Parejas encontradas: %1").arg(pairsFoundCompetitiveIntermediate));
+            stackedWidget.setCurrentIndex(21); // Ajusta el índice según tu implementación
+
+            QTimer::singleShot(3000, [&](){ 
+                resetGameCompetitiveIntermediate();
+                stackedWidget.setCurrentIndex(9); // Ajusta el índice según tu implementación
+            });
+        }
+    });
+
+    timerCompetitiveIntermediate.start();
+
+
+    for (int i = 0; i < 24; ++i) {
+        buttonsCompetitiveIntermediate[i] = new QPushButton(&gameWindowCompetitiveIntermediate);
+        buttonsCompetitiveIntermediate[i]->setFixedSize(100, 100);
+        buttonsCompetitiveIntermediate[i]->setStyleSheet("background-color: black;");
+        buttonsCompetitiveIntermediate[i]->setIconSize(QSize(90, 90));
+        buttonsCompetitiveIntermediate[i]->setProperty("flipped", false);
+        int row = i / 6; // 4 columnas
+        int col = i % 6;
+        gameLayoutCompetitiveIntermediate.addWidget(buttonsCompetitiveIntermediate[i], row + 1, col);
+
+        // Conectar el evento clicked a una función lambda
+        QObject::connect(buttonsCompetitiveIntermediate[i], &QPushButton::clicked, [&, i]() {
+            if (flippedCountCompetitiveIntermediate < 2 && !buttonsCompetitiveIntermediate[i]->property("flipped").toBool()) {
+                // Muestra la imagen
+                long imageIndex = memoryGame.get(i);
+                buttonsCompetitiveIntermediate[i]->setIcon(QIcon(imagesMulIntermediate[imageIndex % imagesMulIntermediate.size()]));
+                buttonsCompetitiveIntermediate[i]->setIconSize(QSize(90, 90));
+                buttonsCompetitiveIntermediate[i]->setProperty("flipped", true);
+                flippedIndicesCompetitiveIntermediate.push_back(i);
+                flippedCountCompetitiveIntermediate++;
+
+                // Si hay dos cartas volteadas, verifica si hacen match
+                if (flippedCountCompetitiveIntermediate == 2) {
+                    int firstCardIndex = flippedIndicesCompetitiveIntermediate[0];
+                    int secondCardIndex = flippedIndicesCompetitiveIntermediate[1];
+
+                    // Verifica si las dos cartas seleccionadas hacen match
+                    bool match = memoryGame.verify(firstCardIndex, secondCardIndex);
+
+                    if (match) {
+                        // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
+                        QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
+                            buttonsCompetitiveIntermediate[firstCardIndex]->setVisible(false);
+                            buttonsCompetitiveIntermediate[secondCardIndex]->setVisible(false);
+                            flippedIndicesCompetitiveIntermediate.clear();
+                            flippedCountCompetitiveIntermediate = 0;
+                            pairsFoundCompetitiveIntermediate++; // Incrementa el contador de parejas encontradas
+                        });
+                    } else {
+                        // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
+                        QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
+                            buttonsCompetitiveIntermediate[firstCardIndex]->setIcon(QIcon());
+                            buttonsCompetitiveIntermediate[firstCardIndex]->setProperty("flipped", false);
+                            buttonsCompetitiveIntermediate[secondCardIndex]->setIcon(QIcon());
+                            buttonsCompetitiveIntermediate[secondCardIndex]->setProperty("flipped", false);
+                            flippedIndicesCompetitiveIntermediate.clear();
+                            flippedCountCompetitiveIntermediate = 0;
+                        });
+                    }
+                }
+            }
+            // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
+            else if (flippedCountCompetitiveIntermediate == 2) {
+                for (auto &button : buttonsCompetitiveIntermediate) {
+                    button->setEnabled(false);
+                }
+                QTimer::singleShot(800, [&]() {
+                    for (auto &button : buttonsCompetitiveIntermediate) {
+                        if (button->isVisible()) {
+                            button->setEnabled(true);
+                        }
+                    }
+                });
+            }
+        });
+    }
+
+    QObject::connect(&buttonIntermedioCompetitive, &QPushButton::clicked, [&](){
+        stackedWidget.setCurrentIndex(20); // Asume que el índice 18 es para la ventana del juego fácil
+        timeLeftCompetitiveIntermediate = 80; // Restablece el tiempo cada vez que se inicia el juego
+        timerLabelCompetitiveIntermediate.setText("TIME : 80"); // Restablece el texto del cronómetro
+        timerCompetitiveIntermediate.start(); // Inicia el temporizador aqu
+    });
+
+
+
+
 //+-------------------------------------------------------------------------------------------------+
 //|                                      ventanas en el stack                                       |
 //+-------------------------------------------------------------------------------------------------+
@@ -1352,6 +1698,12 @@ int main(int argc, char *argv[]) {
     stackedWidget.addWidget(&gameWindowMultiplayerHard); // indice 15 
     stackedWidget.addWidget(&resultWindowHardMulti); // indice 16
 
+    stackedWidget.addWidget(&difficultySelectCompetitiveWindow); // indice 17
+    stackedWidget.addWidget(&gameWindowCompetitive); // indice 18
+    stackedWidget.addWidget(&resultWindowCompetitive); // indice 19
+
+    stackedWidget.addWidget(&gameWindowCompetitiveIntermediate); // indice 20
+    stackedWidget.addWidget(&resultWindowCompetitiveIntermediate); // indice 21
     // FIN DEL PROGRAMA 
     return app.exec();
    

@@ -44,22 +44,24 @@ int main(int argc, char *argv[]) {
     Memory *m; 
     // Crear un QStackedWidget para contener todas las ventanas
     QStackedWidget stackedWidget;
-    stackedWidget.resize(1400, 800);
+    stackedWidget.resize(1650, 950);
 
 //+-------------------------------------------------------------------------------------------------+
 //|                              VENTANA DE PRINCIPAL DEL INICIO                                    |
 //+-------------------------------------------------------------------------------------------------+
     QWidget window; 
-    window.resize(1400, 800); // Ajustar el tamaño de la ventana
+    window.resize(1650, 950); // Ajustar el tamaño de la ventana
 
     // Configurar el layout principal
     QVBoxLayout mainLayout(&window);
     mainLayout.setSpacing(5); // Ajusta el espaciado entre los widgets
-    mainLayout.addSpacing(270); // Añade un pequeño espacio antes de los botones
+
+    // Reducir el espacio entre el título y los botones
+    mainLayout.addSpacing(150); // Ajusta este valor según sea necesario
 
     QLabel label("JUEGO DE MEMORIA");
     label.setAlignment(Qt::AlignCenter);
-    label.setStyleSheet("background: transparent; font-size: 45px; color: white;");
+    label.setStyleSheet("background: transparent; font-size: 80px; color: white;");
     mainLayout.addWidget(&label);
 
     // Estilo de los botones
@@ -70,15 +72,21 @@ int main(int argc, char *argv[]) {
     buttonJugar.setStyleSheet(buttonStyle);
     mainLayout.addWidget(&buttonJugar);
 
+    mainLayout.addSpacing(20); // Añadir espaciado entre los botones
+
     QPushButton buttonOpciones("INSTRUCCIONES");
     buttonOpciones.setFixedSize(200, 60);
     buttonOpciones.setStyleSheet(buttonStyle);
     mainLayout.addWidget(&buttonOpciones);
 
+    mainLayout.addSpacing(20); // Añadir espaciado entre los botones
+
     QPushButton buttonCreditos("CREDITOS");
     buttonCreditos.setFixedSize(200, 60);
     buttonCreditos.setStyleSheet(buttonStyle);
     mainLayout.addWidget(&buttonCreditos);
+
+    mainLayout.addSpacing(20); // Añadir espaciado antes del botón de salir
 
     QPushButton buttonSalir("SALIR");
     buttonSalir.setFixedSize(200, 60);
@@ -86,8 +94,7 @@ int main(int argc, char *argv[]) {
     mainLayout.addWidget(&buttonSalir);
 
     // Ajustar el tamaño de la imagen de fondo al tamaño de la ventana
-    window.setStyleSheet("background-image: url(images/spaceHome.gif)");
-
+    window.setStyleSheet("background-image: url(images/spaceB.png);");
 //+-------------------------------------------------------------------------------------------------+
 //|                                      VENTANA DE CREDITOS                                        |
 //+-------------------------------------------------------------------------------------------------+
@@ -108,7 +115,7 @@ int main(int argc, char *argv[]) {
     creditLayout.addWidget(&backButton, 0, Qt::AlignCenter);
     creditLayout.addStretch();
 
-    creditWindow.setStyleSheet("background-image: url(images/space.jpg);");
+    creditWindow.setStyleSheet("background-image: url(images/spaceB.png);");
     creditWindow.resize(1400, 800); // Configura el tamaño de la ventana de créditos
 
     QObject::connect(&buttonCreditos, &QPushButton::clicked, [&](){
@@ -154,7 +161,7 @@ int main(int argc, char *argv[]) {
     instructionLayout.addWidget(&instructionBackButton, 0, Qt::AlignCenter);
     instructionLayout.addStretch();
 
-    instructionWindow.setStyleSheet("background-image: url(images/space.jpg);");
+    instructionWindow.setStyleSheet("background-image: url(images/spaceB.png);");
     instructionWindow.resize(1400, 800); // Tamaño de la ventana de instrucciones
 
     QObject::connect(&buttonOpciones, &QPushButton::clicked, [&](){
@@ -171,7 +178,7 @@ int main(int argc, char *argv[]) {
     QWidget modeSelectWindow;
     QVBoxLayout modeSelectLayout(&modeSelectWindow); // Layout vertical
 
-    modeSelectLayout.addSpacing(180);
+    modeSelectLayout.addSpacing(270);
     modeSelectLayout.setSpacing(5);
 
     // Etiqueta
@@ -180,29 +187,38 @@ int main(int argc, char *argv[]) {
     modeSelectLabel.setStyleSheet("background: transparent; font-size: 45px; color: white;");
     modeSelectLayout.addWidget(&modeSelectLabel);
 
+    modeSelectLayout.addSpacing(20); // Añadir espaciado entre los botones
+
     // Botones de selección de modo
-    QPushButton buttonPacifico1("Pacifico");
+    QPushButton buttonPacifico1("PACIFICO");
     buttonPacifico1.setFixedSize(200, 60);
     buttonPacifico1.setStyleSheet(buttonStyle);
     modeSelectLayout.addWidget(&buttonPacifico1, 0, Qt::AlignCenter);
+    
+    modeSelectLayout.addSpacing(20); // Añadir espaciado entre los botones
 
-    QPushButton buttonMultiplayer("Multijugador");
+    QPushButton buttonMultiplayer("MULTIJUGADOR");
     buttonMultiplayer.setFixedSize(200, 60);
     buttonMultiplayer.setStyleSheet(buttonStyle);
     modeSelectLayout.addWidget(&buttonMultiplayer, 0, Qt::AlignCenter);
+
+    modeSelectLayout.addSpacing(20); // Añadir espaciado entre los botones
+
     // este realmente es competitivo
-    QPushButton buttonPacifico2("Competitivo"); //antes pacifico
+    QPushButton buttonPacifico2("COMPETITIVO"); //antes pacifico
     buttonPacifico2.setFixedSize(200, 60);
     buttonPacifico2.setStyleSheet(buttonStyle);
     modeSelectLayout.addWidget(&buttonPacifico2, 0, Qt::AlignCenter);
+    modeSelectLayout.addSpacing(20); // Añadir espaciado entre los botones
 
-    QPushButton buttonModeSalir("Regresar");
+
+    QPushButton buttonModeSalir("REGRESAR");
     buttonModeSalir.setFixedSize(200, 60);
     buttonModeSalir.setStyleSheet(buttonStyle);
     modeSelectLayout.addWidget(&buttonModeSalir, 0, Qt::AlignCenter);
     modeSelectLayout.addStretch();
 
-    modeSelectWindow.setStyleSheet("background-image: url(images/space.jpg);");
+    modeSelectWindow.setStyleSheet("background-image: url(images/spaceB.png);");
     modeSelectWindow.resize(1400, 800);
 
     QObject::connect(&buttonModeSalir, &QPushButton::clicked, [&](){
@@ -220,7 +236,7 @@ int main(int argc, char *argv[]) {
     QWidget difficultySelectWindow;
     QVBoxLayout difficultySelectLayout(&difficultySelectWindow); // Layout vertical
 
-    difficultySelectLayout.addSpacing(180);
+    difficultySelectLayout.addSpacing(270);
     difficultySelectLayout.setSpacing(5);
 
     // Etiqueta
@@ -229,29 +245,37 @@ int main(int argc, char *argv[]) {
     difficultySelectLabel.setStyleSheet("background: transparent; font-size: 45px; color: white;");
     difficultySelectLayout.addWidget(&difficultySelectLabel);
 
+     difficultySelectLayout.addSpacing(20); // Añadir espaciado entre los botones
+
     // Botones de selección de dificultad
-    QPushButton buttonFacil("Facil");
+    QPushButton buttonFacil("FACIL");
     buttonFacil.setFixedSize(200, 60);
     buttonFacil.setStyleSheet(buttonStyle);
     difficultySelectLayout.addWidget(&buttonFacil, 0, Qt::AlignCenter);
 
-    QPushButton buttonIntermedio("Intermedio");
+    difficultySelectLayout.addSpacing(20); // Añadir espaciado entre los botones
+
+    QPushButton buttonIntermedio("INTERMEDIO");
     buttonIntermedio.setFixedSize(200, 60);
     buttonIntermedio.setStyleSheet(buttonStyle);
     difficultySelectLayout.addWidget(&buttonIntermedio, 0, Qt::AlignCenter);
 
-    QPushButton buttonDificil("Dificil");
+    difficultySelectLayout.addSpacing(20); // Añadir espaciado entre los botones
+
+    QPushButton buttonDificil("DIFICIL");
     buttonDificil.setFixedSize(200, 60);
     buttonDificil.setStyleSheet(buttonStyle);
     difficultySelectLayout.addWidget(&buttonDificil, 0, Qt::AlignCenter);
 
-    QPushButton buttonDifficultySalir("Regresar");
+    difficultySelectLayout.addSpacing(20); // Añadir espaciado entre los botones
+
+    QPushButton buttonDifficultySalir("REGRESAR");
     buttonDifficultySalir.setFixedSize(200, 60);
     buttonDifficultySalir.setStyleSheet(buttonStyle);
     difficultySelectLayout.addWidget(&buttonDifficultySalir, 0, Qt::AlignCenter);
     difficultySelectLayout.addStretch();
 
-    difficultySelectWindow.setStyleSheet("background-image: url(images/space.jpg);");
+    difficultySelectWindow.setStyleSheet("background-image: url(images/spaceB.png);");
     difficultySelectWindow.resize(1400, 800);
 
     QObject::connect(&buttonDifficultySalir, &QPushButton::clicked, [&](){
@@ -346,6 +370,7 @@ int main(int argc, char *argv[]) {
     gameWindow.setLayout(&gameLayout);
     gameWindow.setStyleSheet("background-image: url(images/space.jpg);");
 
+
     // Instancia de la clase Memory
     Memory memoryGame(16); // Suponiendo que el constructor toma el número total de elementos
     int pairsFound = 0;  // varible que va contando las parejas encontradas 
@@ -354,7 +379,7 @@ int main(int argc, char *argv[]) {
     QVector<QPixmap> images;
     for (int i = 1; i <= 8; ++i) {
 
-        QPixmap pixmap(QString("path_to_images/image%1.jpg").arg(i));
+        QPixmap pixmap(QString("planetas/image%1.png").arg(i));
         if (pixmap.isNull()) {
 
             qDebug() << "Failed to load image:" << i;
@@ -478,7 +503,7 @@ int main(int argc, char *argv[]) {
     // Cargar imágenes para las cartas en modo intermedio
     QVector<QPixmap> imagesIntermediate;
     for (int i = 1; i <= 12; ++i) {  // Ahora necesitas 12 imágenes diferentes para 24 cartas
-        QPixmap pixmap(QString("path2/image%1.jpg").arg(i));
+        QPixmap pixmap(QString("naves/image%1.jpg").arg(i));
         if (pixmap.isNull()) {
             qDebug() << "Failed to load image:" << i;
         }
@@ -719,7 +744,7 @@ int main(int argc, char *argv[]) {
     QVBoxLayout *congratulationsLayout = new QVBoxLayout(&congratulationsWindow); // Layout vertical principal para la ventana de felicitación
 
     // Etiqueta de felicitación
-    QLabel *congratulationsLabel = new QLabel("¡Felicidades, has ganado!");
+    QLabel *congratulationsLabel = new QLabel("FIN DEL JUEGO");
     congratulationsLabel->setAlignment(Qt::AlignCenter);
     congratulationsLabel->setStyleSheet("background: transparent; font-size: 30px; color: white;");
     congratulationsLayout->addWidget(congratulationsLabel, 0, Qt::AlignCenter); // Alinea la etiqueta al centro
@@ -759,7 +784,7 @@ int main(int argc, char *argv[]) {
 
     // Configuración final de la ventana de felicitación
     congratulationsWindow.setWindowTitle("¡Victoria!");
-    congratulationsWindow.setStyleSheet("background-image: url(images/space.jpg);"); // Asegúrate de que la ruta de la imagen sea correcta
+    congratulationsWindow.setStyleSheet("background-image: url(images/spaceB.png);"); // Asegúrate de que la ruta de la imagen sea correcta
     congratulationsWindow.resize(1400, 800); // Establece el mismo tamaño que la ventana de instrucciones
     //congratulationsWindow.show();
 
@@ -771,38 +796,48 @@ int main(int argc, char *argv[]) {
     QWidget difficultySelectMultiplayerWindow;
     QVBoxLayout difficultySelectMultiplayerLayout(&difficultySelectMultiplayerWindow); // Layout vertical
 
-    difficultySelectMultiplayerLayout.addSpacing(180);
+    difficultySelectMultiplayerLayout.addSpacing(270);
     difficultySelectMultiplayerLayout.setSpacing(5);
 
     // Etiqueta
-    QLabel difficultySelectMultiplayerLabel("SELECCIONE LA DIFICULTAD PARA MULTIJUGADOR");
+    QLabel difficultySelectMultiplayerLabel("Seleccione la dificultad");
     difficultySelectMultiplayerLabel.setAlignment(Qt::AlignCenter);
     difficultySelectMultiplayerLabel.setStyleSheet("background: transparent; font-size: 45px; color: white;");
     difficultySelectMultiplayerLayout.addWidget(&difficultySelectMultiplayerLabel);
 
+    difficultySelectMultiplayerLayout.addSpacing(20); // Añadir espaciado entre los botones
+
     // Botones de selección de dificultad para multijugador
-    QPushButton buttonFacilMultiplayer("Facil");
+    QPushButton buttonFacilMultiplayer("FACIL");
     buttonFacilMultiplayer.setFixedSize(200, 60);
     buttonFacilMultiplayer.setStyleSheet(buttonStyle);
     difficultySelectMultiplayerLayout.addWidget(&buttonFacilMultiplayer, 0, Qt::AlignCenter);
 
-    QPushButton buttonIntermedioMultiplayer("Intermedio");
+    difficultySelectMultiplayerLayout.addSpacing(20); // Añadir espaciado entre los botones
+
+    QPushButton buttonIntermedioMultiplayer("INTERMEDIO");
     buttonIntermedioMultiplayer.setFixedSize(200, 60);
     buttonIntermedioMultiplayer.setStyleSheet(buttonStyle);
     difficultySelectMultiplayerLayout.addWidget(&buttonIntermedioMultiplayer, 0, Qt::AlignCenter);
 
-    QPushButton buttonDificilMultiplayer("Dificil");
+    difficultySelectMultiplayerLayout.addSpacing(20); // Añadir espaciado entre los botones
+
+    QPushButton buttonDificilMultiplayer("DIFICIL");
     buttonDificilMultiplayer.setFixedSize(200, 60);
     buttonDificilMultiplayer.setStyleSheet(buttonStyle);
     difficultySelectMultiplayerLayout.addWidget(&buttonDificilMultiplayer, 0, Qt::AlignCenter);
+    
+    difficultySelectMultiplayerLayout.addSpacing(20); // Añadir espaciado entre los botones
 
-    QPushButton buttonDifficultyMultiplayerSalir("Regresar");
+    QPushButton buttonDifficultyMultiplayerSalir("REGRESAR");
     buttonDifficultyMultiplayerSalir.setFixedSize(200, 60);
     buttonDifficultyMultiplayerSalir.setStyleSheet(buttonStyle);
     difficultySelectMultiplayerLayout.addWidget(&buttonDifficultyMultiplayerSalir, 0, Qt::AlignCenter);
+
+    
     difficultySelectMultiplayerLayout.addStretch();
 
-    difficultySelectMultiplayerWindow.setStyleSheet("background-image: url(images/space.jpg);");
+    difficultySelectMultiplayerWindow.setStyleSheet("background-image: url(images/spaceB.png);");
     difficultySelectMultiplayerWindow.resize(1400, 800);
 
     QObject::connect(&buttonDifficultyMultiplayerSalir, &QPushButton::clicked, [&](){
@@ -848,7 +883,7 @@ int main(int argc, char *argv[]) {
     QVector<QPixmap> imagesMulEasy;
     for (int i = 1; i <= 8; ++i) {
 
-        QPixmap pixmap(QString("path_to_images/image%1.jpg").arg(i));
+        QPixmap pixmap(QString("planetas/image%1.png").arg(i));
         if (pixmap.isNull()) {
 
             qDebug() << "Failed to load image:" << i;
@@ -1027,7 +1062,7 @@ int main(int argc, char *argv[]) {
 
     for (int i = 1; i <= 12; ++i) {
         
-        QPixmap pixmap(QString("path2/image%1.jpg").arg(i));
+        QPixmap pixmap(QString("naves/image%1.jpg").arg(i));
 
         if (pixmap.isNull()) {
 
@@ -1344,39 +1379,47 @@ int main(int argc, char *argv[]) {
     //+-------------------------------------------------------------------------------------------------+
     QWidget difficultySelectCompetitiveWindow;
     QVBoxLayout difficultySelectCompetitiveLayout(&difficultySelectCompetitiveWindow); // Layout vertical
-
-    difficultySelectCompetitiveLayout.addSpacing(180);
+   
     difficultySelectCompetitiveLayout.setSpacing(5);
+    difficultySelectCompetitiveLayout.addSpacing(270);
 
     // Etiqueta
-    QLabel difficultySelectCompetitiveLabel("SELECCIONE LA DIFICULTAD PARA COMPETITIVO");
+    QLabel difficultySelectCompetitiveLabel("Seleccione la dificultad");
     difficultySelectCompetitiveLabel.setAlignment(Qt::AlignCenter);
     difficultySelectCompetitiveLabel.setStyleSheet("background: transparent; font-size: 45px; color: white;");
     difficultySelectCompetitiveLayout.addWidget(&difficultySelectCompetitiveLabel);
 
+    difficultySelectCompetitiveLayout.addSpacing(20); // Añadir espaciado entre los botones
+
     // Botones de selección de dificultad para competitivo
-    QPushButton buttonFacilCompetitive("Facil");
+    QPushButton buttonFacilCompetitive("FACIL");
     buttonFacilCompetitive.setFixedSize(200, 60);
     buttonFacilCompetitive.setStyleSheet(buttonStyle);
     difficultySelectCompetitiveLayout.addWidget(&buttonFacilCompetitive, 0, Qt::AlignCenter);
 
-    QPushButton buttonIntermedioCompetitive("Intermedio");
+    difficultySelectCompetitiveLayout.addSpacing(20); // Añadir espaciado entre los botones
+
+    QPushButton buttonIntermedioCompetitive("INTERMEDIO");
     buttonIntermedioCompetitive.setFixedSize(200, 60);
     buttonIntermedioCompetitive.setStyleSheet(buttonStyle);
     difficultySelectCompetitiveLayout.addWidget(&buttonIntermedioCompetitive, 0, Qt::AlignCenter);
 
-    QPushButton buttonDificilCompetitive("Dificil");
+    difficultySelectCompetitiveLayout.addSpacing(20); // Añadir espaciado entre los botones
+
+    QPushButton buttonDificilCompetitive("DIFICIL");
     buttonDificilCompetitive.setFixedSize(200, 60);
     buttonDificilCompetitive.setStyleSheet(buttonStyle);
     difficultySelectCompetitiveLayout.addWidget(&buttonDificilCompetitive, 0, Qt::AlignCenter);
 
-    QPushButton buttonDifficultyCompetitiveSalir("Regresar");
+    difficultySelectCompetitiveLayout.addSpacing(20); // Añadir espaciado entre los botones
+
+    QPushButton buttonDifficultyCompetitiveSalir("REGRESAR");
     buttonDifficultyCompetitiveSalir.setFixedSize(200, 60);
     buttonDifficultyCompetitiveSalir.setStyleSheet(buttonStyle);
     difficultySelectCompetitiveLayout.addWidget(&buttonDifficultyCompetitiveSalir, 0, Qt::AlignCenter);
     difficultySelectCompetitiveLayout.addStretch();
 
-    difficultySelectCompetitiveWindow.setStyleSheet("background-image: url(images/space.jpg);");
+    difficultySelectCompetitiveWindow.setStyleSheet("background-image: url(images/spaceB.png);");
     difficultySelectCompetitiveWindow.resize(1400, 800);
 
     // Conexiones de los botones
@@ -1423,7 +1466,7 @@ int main(int argc, char *argv[]) {
     QVector<QPixmap> imagesEasyComp;
 
     for (int i = 1; i <= 8; ++i) {
-        QPixmap pixmap(QString("path_to_images/image%1.jpg").arg(i));
+        QPixmap pixmap(QString("planetas/image%1.png").arg(i));
         if (pixmap.isNull()) {
             qDebug() << "Failed to load image:" << i;
         }
@@ -1573,7 +1616,7 @@ int main(int argc, char *argv[]) {
     QVector<QPixmap> imagesInterComp;
 
     for (int i = 1; i <= 12; ++i) {
-        QPixmap pixmap(QString("path2/image%1.jpg").arg(i));
+        QPixmap pixmap(QString("naves/image%1.jpg").arg(i));
         if (pixmap.isNull()) {
             qDebug() << "Failed to load image:" << i;
         }

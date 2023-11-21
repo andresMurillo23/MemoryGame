@@ -368,9 +368,10 @@ int main(int argc, char *argv[]) {
     QWidget gameWindow;
     QGridLayout gameLayout;
     gameWindow.setLayout(&gameLayout);
-    gameWindow.setStyleSheet("background-image: url(images/back.jpg);");
+    gameWindow.setStyleSheet("background-image: url(images/h.png);");
 
-
+    QPixmap backImage("images/lucky.png"); // Ruta actualizada a la imagen predeterminada///////////////
+    
     // Instancia de la clase Memory
     Memory memoryGame(16); // Suponiendo que el constructor toma el número total de elementos
     int pairsFound = 0;  // varible que va contando las parejas encontradas 
@@ -400,7 +401,8 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttons) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            //button->setIcon(QIcon());
+            button->setIcon(QIcon(backImage));////////////////
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -410,7 +412,8 @@ int main(int argc, char *argv[]) {
         buttons[i] = new QPushButton(&gameWindow); // Asegúrate de crear el botón con 'new'
         buttons[i]->setFixedSize(100, 100);
         buttons[i]->setStyleSheet("background-color: black;");
-        buttons[i]->setIconSize(QSize(90, 90));
+        buttons[i]->setIcon(QIcon(backImage)); 
+        buttons[i]->setIconSize(QSize(96, 96));
         buttons[i]->setProperty("flipped", false); // Inicializa la propiedad 'flipped'
         // Calcula la fila y la columna basada en el índice lineal
         int row = i / 4;
@@ -425,7 +428,7 @@ int main(int argc, char *argv[]) {
                 // Muestra la imagen
                 long imageIndex = memoryGame.get(i);
                 buttons[i]->setIcon(QIcon(images[imageIndex % images.size()]));
-                buttons[i]->setIconSize(QSize(90, 90));
+                buttons[i]->setIconSize(QSize(96, 96));
                 buttons[i]->setProperty("flipped", true);
                 flippedIndices.push_back(i);
                 flippedCount++;
@@ -457,9 +460,9 @@ int main(int argc, char *argv[]) {
                     } else {
                         // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
                         QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
-                            buttons[firstCardIndex]->setIcon(QIcon());
+                            buttons[firstCardIndex]->setIcon(QIcon(backImage)); // Restablece la imagen de fondo
                             buttons[firstCardIndex]->setProperty("flipped", false);
-                            buttons[secondCardIndex]->setIcon(QIcon());
+                            buttons[secondCardIndex]->setIcon(QIcon(backImage)); // Restablece la imagen de fondo
                             buttons[secondCardIndex]->setProperty("flipped", false);
                             flippedIndices.clear();
                             flippedCount = 0;
@@ -494,7 +497,9 @@ int main(int argc, char *argv[]) {
     QWidget gameWindowIntermediate;
     QGridLayout gameLayoutIntermediate;
     gameWindowIntermediate.setLayout(&gameLayoutIntermediate);
-    gameWindowIntermediate.setStyleSheet("background-image: url(images/space.jpg);");
+    gameWindowIntermediate.setStyleSheet("background-image: url(images/b.png);");
+
+    QPixmap backImageInter("images/luckygreen.png"); // Ruta actualizada a la imagen predeterminada///////////////
 
     // Instancia de la clase Memory para el modo intermedio
     Memory memoryGameIntermediate(24); // Suponiendo que el constructor toma el número total de elementos
@@ -522,7 +527,7 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttonsIntermediate) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            button->setIcon(QIcon(backImageInter));
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -533,6 +538,7 @@ int main(int argc, char *argv[]) {
         buttonsIntermediate[i] = new QPushButton(&gameWindowIntermediate);
         buttonsIntermediate[i]->setFixedSize(110, 110);
         buttonsIntermediate[i]->setStyleSheet("background-color: black;");
+        buttonsIntermediate[i]->setIcon(QIcon(backImageInter)); 
         buttonsIntermediate[i]->setIconSize(QSize(105, 105));
         buttonsIntermediate[i]->setProperty("flipped", false);
         int row = i / 6;  // Cambiado de 4 a 6 para una matriz de 6x4
@@ -575,9 +581,9 @@ int main(int argc, char *argv[]) {
                     } else {
                         // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
                         QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsIntermediate[firstCardIndex]->setIcon(QIcon());
+                            buttonsIntermediate[firstCardIndex]->setIcon(QIcon(backImageInter));
                             buttonsIntermediate[firstCardIndex]->setProperty("flipped", false);
-                            buttonsIntermediate[secondCardIndex]->setIcon(QIcon());
+                            buttonsIntermediate[secondCardIndex]->setIcon(QIcon(backImageInter));
                             buttonsIntermediate[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesIntermediate.clear();
                             flippedCountIntermediate = 0;
@@ -617,7 +623,11 @@ int main(int argc, char *argv[]) {
     QWidget gameWindowHard;
     QGridLayout gameLayoutHard;
     gameWindowHard.setLayout(&gameLayoutHard);
-    gameWindowHard.setStyleSheet("background-image: url(images/space.jpg);");
+    gameWindowHard.setStyleSheet("background-image: url(images/blue2.jpg);");
+
+    QPixmap backImageHard("images/luckyblue.png"); // Ruta actualizada a la imagen predeterminada///////////////
+
+     //QPixmap backImage("images/lucky.png"); // Ruta actualizada a la imagen predeterminada///////////////
     //QLabel *resultLabel = new QLabel;
     // Instancia de la clase Memory para el modo difícil
     Memory memoryGameHard(30); // 30 elementos para una matriz de 5x6
@@ -644,7 +654,7 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttonsHard) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            button->setIcon(QIcon(backImageHard));
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -654,6 +664,7 @@ int main(int argc, char *argv[]) {
         buttonsHard[i] = new QPushButton();
         buttonsHard[i]->setFixedSize(100, 100);
         buttonsHard[i]->setStyleSheet("background-color: black;");
+        buttonsHard[i]->setIcon(QIcon(backImageHard)); 
         buttonsHard[i]->setIconSize(QSize(95, 95));
         buttonsHard[i]->setProperty("flipped", false);
         int row = i / 6 + 1;  // +1 para dejar espacio para el título
@@ -697,9 +708,9 @@ int main(int argc, char *argv[]) {
                     } else {
                         // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
                         QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsHard[firstCardIndex]->setIcon(QIcon());
+                            buttonsHard[firstCardIndex]->setIcon(QIcon(backImageHard));
                             buttonsHard[firstCardIndex]->setProperty("flipped", false);
-                            buttonsHard[secondCardIndex]->setIcon(QIcon());
+                            buttonsHard[secondCardIndex]->setIcon(QIcon(backImageHard));
                             buttonsHard[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesHard.clear();
                             flippedCountHard = 0;
@@ -868,7 +879,7 @@ int main(int argc, char *argv[]) {
 
     mainLayoutMul.addLayout(&gameMultiplayerLayout);
     gameWindowMultiplayer.setLayout(&mainLayoutMul);
-    gameWindowMultiplayer.setStyleSheet("background-image: url(images/space.jpg);");
+    gameWindowMultiplayer.setStyleSheet("background-image: url(images/h.png);");
 
 
     // Variables adicionales para el juego multijugador
@@ -906,7 +917,7 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttonsMulEasy) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            button->setIcon(QIcon(backImage));
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -930,7 +941,8 @@ int main(int argc, char *argv[]) {
         buttonsMulEasy[i] = new QPushButton(&gameWindowMultiplayer); // Asegúrate de crear el botón con 'new'
         buttonsMulEasy[i]->setFixedSize(100, 100);
         buttonsMulEasy[i]->setStyleSheet("background-color: black;");
-        buttonsMulEasy[i]->setIconSize(QSize(90, 90));
+        buttonsMulEasy[i]->setIcon(QIcon(backImage)); 
+        buttonsMulEasy[i]->setIconSize(QSize(96, 96));
         buttonsMulEasy[i]->setProperty("flipped", false); // Inicializa la propiedad 'flipped'
         // Calcula la fila y la columna basada en el índice lineal
         int row = i / 4 + 1; // Ajustamos la fila para dejar espacio para el QLabel
@@ -945,7 +957,7 @@ int main(int argc, char *argv[]) {
                 // Muestra la imagen
                 long imageIndex = memoryGameMulEasy.get(i);
                 buttonsMulEasy[i]->setIcon(QIcon(imagesMulEasy[imageIndex % imagesMulEasy.size()]));
-                buttonsMulEasy[i]->setIconSize(QSize(90, 90));
+                buttonsMulEasy[i]->setIconSize(QSize(96, 96));
                 buttonsMulEasy[i]->setProperty("flipped", true);
                 flippedIndicesMulEasy.push_back(i);
                 flippedCountMulEasy++;
@@ -996,9 +1008,9 @@ int main(int argc, char *argv[]) {
                     } else {
                         // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
                         QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsMulEasy[firstCardIndex]->setIcon(QIcon());
+                            buttonsMulEasy[firstCardIndex]->setIcon(QIcon(backImage));
                             buttonsMulEasy[firstCardIndex]->setProperty("flipped", false);
-                            buttonsMulEasy[secondCardIndex]->setIcon(QIcon());
+                            buttonsMulEasy[secondCardIndex]->setIcon(QIcon(backImage));
                             buttonsMulEasy[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesMulEasy.clear();
                             flippedCountMulEasy = 0;
@@ -1050,7 +1062,7 @@ int main(int argc, char *argv[]) {
 
     mainLayoutMulIntermediate.addLayout(&gameMultiplayerLayoutIntermediate);
     gameWindowMultiplayerIntermediate.setLayout(&mainLayoutMulIntermediate);
-    gameWindowMultiplayerIntermediate.setStyleSheet("background-image: url(images/space.jpg);");
+    gameWindowMultiplayerIntermediate.setStyleSheet("background-image: url(images/b.png);");
 
     int currentPlayerIntermediate = 1;
     int scorePlayer1Intermediate = 0, scorePlayer2Intermediate = 0;
@@ -1084,7 +1096,7 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttonsMulIntermediate) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            button->setIcon(QIcon(backImageInter));
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -1113,6 +1125,7 @@ int main(int argc, char *argv[]) {
         buttonsMulIntermediate[i] = new QPushButton(&gameWindowMultiplayerIntermediate);
         buttonsMulIntermediate[i]->setFixedSize(110, 110);
         buttonsMulIntermediate[i]->setStyleSheet("background-color: black;");
+        buttonsMulIntermediate[i]->setIcon(QIcon(backImageInter)); 
         buttonsMulIntermediate[i]->setIconSize(QSize(105, 105));
         buttonsMulIntermediate[i]->setProperty("flipped", false);
         int row = i / 6 + 1;
@@ -1174,9 +1187,9 @@ int main(int argc, char *argv[]) {
                     } else {
                         // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
                         QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsMulIntermediate[firstCardIndex]->setIcon(QIcon());
+                            buttonsMulIntermediate[firstCardIndex]->setIcon(QIcon(backImageInter));
                             buttonsMulIntermediate[firstCardIndex]->setProperty("flipped", false);
-                            buttonsMulIntermediate[secondCardIndex]->setIcon(QIcon());
+                            buttonsMulIntermediate[secondCardIndex]->setIcon(QIcon(backImageInter));
                             buttonsMulIntermediate[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesMulIntermediate.clear();
                             flippedCountMulIntermediate = 0;
@@ -1227,7 +1240,7 @@ int main(int argc, char *argv[]) {
 
     mainLayoutMulHard.addLayout(&gameMultiplayerLayoutHard);
     gameWindowMultiplayerHard.setLayout(&mainLayoutMulHard);
-    gameWindowMultiplayerHard.setStyleSheet("background-image: url(images/space.jpg);");
+    gameWindowMultiplayerHard.setStyleSheet("background-image: url(images/blue2.jpg);");
 
     int currentPlayerHard = 1;
     int scorePlayer1Hard = 0, scorePlayer2Hard = 0;
@@ -1257,7 +1270,7 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttonsMulHard) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            button->setIcon(QIcon(backImageHard));
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -1279,6 +1292,7 @@ int main(int argc, char *argv[]) {
         buttonsMulHard[i] = new QPushButton(&gameWindowMultiplayerHard);
         buttonsMulHard[i]->setFixedSize(100, 100);
         buttonsMulHard[i]->setStyleSheet("background-color: black;");
+        buttonsMulHard[i]->setIcon(QIcon(backImageHard));
         buttonsMulHard[i]->setIconSize(QSize(95, 95));
         buttonsMulHard[i]->setProperty("flipped", false);
         int row = i / 6;
@@ -1340,9 +1354,9 @@ int main(int argc, char *argv[]) {
                     } else {
                         // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
                         QTimer::singleShot(2000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsMulHard[firstCardIndex]->setIcon(QIcon());
+                            buttonsMulHard[firstCardIndex]->setIcon(QIcon(backImageHard));
                             buttonsMulHard[firstCardIndex]->setProperty("flipped", false);
-                            buttonsMulHard[secondCardIndex]->setIcon(QIcon());
+                            buttonsMulHard[secondCardIndex]->setIcon(QIcon(backImageHard));
                             buttonsMulHard[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesMulHard.clear();
                             flippedCountMulHard = 0;
@@ -1490,7 +1504,7 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttonsCompetitive) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            button->setIcon(QIcon(backImage));
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -1521,7 +1535,8 @@ int main(int argc, char *argv[]) {
         buttonsCompetitive[i] = new QPushButton(&gameWindowCompetitive);
         buttonsCompetitive[i]->setFixedSize(100, 100);
         buttonsCompetitive[i]->setStyleSheet("background-color: black;");
-        buttonsCompetitive[i]->setIconSize(QSize(90, 90));
+        buttonsCompetitive[i]->setIcon(QIcon(backImage)); 
+        buttonsCompetitive[i]->setIconSize(QSize(96, 96));
         buttonsCompetitive[i]->setProperty("flipped", false);
         int row = i / 4;
         int col = i % 4;
@@ -1532,7 +1547,7 @@ int main(int argc, char *argv[]) {
                 // Muestra la imagen
                 long imageIndex = memoryGame.get(i); // Asegúrate de que memoryGame es tu instancia de la clase Memory
                 buttonsCompetitive[i]->setIcon(QIcon(imagesEasyComp[imageIndex % imagesEasyComp.size()]));
-                buttonsCompetitive[i]->setIconSize(QSize(90, 90));
+                buttonsCompetitive[i]->setIconSize(QSize(96, 96));
                 buttonsCompetitive[i]->setProperty("flipped", true);
                 flippedIndicesCompetitive.push_back(i);
                 flippedCountCompetitive++;
@@ -1570,9 +1585,9 @@ int main(int argc, char *argv[]) {
                     } else {
                         // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsCompetitive[firstCardIndex]->setIcon(QIcon());
+                            buttonsCompetitive[firstCardIndex]->setIcon(QIcon(backImage));
                             buttonsCompetitive[firstCardIndex]->setProperty("flipped", false);
-                            buttonsCompetitive[secondCardIndex]->setIcon(QIcon());
+                            buttonsCompetitive[secondCardIndex]->setIcon(QIcon(backImage));
                             buttonsCompetitive[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesCompetitive.clear();
                             flippedCountCompetitive = 0;
@@ -1608,7 +1623,7 @@ int main(int argc, char *argv[]) {
     //+-------------------------------------------------------------------------------------------------+
     QWidget gameWindowInterCompetitive;
     QGridLayout gameLayoutInterCompetitive(&gameWindowInterCompetitive);
-    gameWindowInterCompetitive.setStyleSheet("background-image: url(images/space.jpg);");
+    gameWindowInterCompetitive.setStyleSheet("background-image: url(images/b.png);");
     gameLayoutInterCompetitive.setVerticalSpacing(75);
     gameLayoutInterCompetitive.setContentsMargins(10, 10, 10, 10);
 
@@ -1658,7 +1673,7 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttonsInterCompetitive) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            button->setIcon(QIcon(backImageInter));
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -1691,6 +1706,7 @@ int main(int argc, char *argv[]) {
         buttonsInterCompetitive[i] = new QPushButton(&gameWindowInterCompetitive);
         buttonsInterCompetitive[i]->setFixedSize(110, 110);
         buttonsInterCompetitive[i]->setStyleSheet("background-color: black;");
+        buttonsInterCompetitive[i]->setIcon(QIcon(backImageInter)); 
         buttonsInterCompetitive[i]->setIconSize(QSize(105, 105));
         buttonsInterCompetitive[i]->setProperty("flipped", false);
         int row = i / 6;
@@ -1735,9 +1751,9 @@ int main(int argc, char *argv[]) {
                         });
                     } else {
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsInterCompetitive[firstCardIndex]->setIcon(QIcon());
+                            buttonsInterCompetitive[firstCardIndex]->setIcon(QIcon(backImageInter));
                             buttonsInterCompetitive[firstCardIndex]->setProperty("flipped", false);
-                            buttonsInterCompetitive[secondCardIndex]->setIcon(QIcon());
+                            buttonsInterCompetitive[secondCardIndex]->setIcon(QIcon(backImageInter));
                             buttonsInterCompetitive[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesInterCompetitive.clear();
                             flippedCountInterCompetitive = 0;
@@ -1773,7 +1789,7 @@ int main(int argc, char *argv[]) {
     //+-------------------------------------------------------------------------------------------------+
     QWidget gameWindowHardCompetitive;
     QGridLayout gameLayoutHardCompetitive(&gameWindowHardCompetitive);
-    gameWindowHardCompetitive.setStyleSheet("background-image: url(images/space.jpg);");
+    gameWindowHardCompetitive.setStyleSheet("background-image: url(images/blue2.jpg);");
     gameLayoutHardCompetitive.setVerticalSpacing(50);
     gameLayoutHardCompetitive.setContentsMargins(10, 10, 10, 10);
 
@@ -1822,7 +1838,7 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttonsHardCompetitive) {
             button->setVisible(true);
-            button->setIcon(QIcon());
+            button->setIcon(QIcon(backImageHard));
             button->setProperty("flipped", false);
             button->setEnabled(true);
         }
@@ -1854,6 +1870,7 @@ int main(int argc, char *argv[]) {
         buttonsHardCompetitive[i] = new QPushButton(&gameWindowHardCompetitive);
         buttonsHardCompetitive[i]->setFixedSize(100, 100); // Ajusta el tamaño de los botones
         buttonsHardCompetitive[i]->setStyleSheet("background-color: black;");
+        buttonsHardCompetitive[i]->setIcon(QIcon(backImageHard)); 
         buttonsHardCompetitive[i]->setIconSize(QSize(95, 95));
         buttonsHardCompetitive[i]->setProperty("flipped", false);
         int row = i / 6 + 1;
@@ -1896,9 +1913,9 @@ int main(int argc, char *argv[]) {
                         });
                     } else {
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsHardCompetitive[firstCardIndex]->setIcon(QIcon());
+                            buttonsHardCompetitive[firstCardIndex]->setIcon(QIcon(backImageHard));
                             buttonsHardCompetitive[firstCardIndex]->setProperty("flipped", false);
-                            buttonsHardCompetitive[secondCardIndex]->setIcon(QIcon());
+                            buttonsHardCompetitive[secondCardIndex]->setIcon(QIcon(backImageHard));
                             buttonsHardCompetitive[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesHardCompetitive.clear();
                             flippedCountHardCompetitive = 0;

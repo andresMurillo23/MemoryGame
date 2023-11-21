@@ -1449,16 +1449,12 @@ int main(int argc, char *argv[]) {
     //+-------------------------------------------------------------------------------------------------+
     QWidget gameWindowCompetitive;
     QGridLayout gameLayoutCompetitive(&gameWindowCompetitive);
-    gameWindowCompetitive.setStyleSheet("background-image: url(images/space.jpg);");
+    gameWindowCompetitive.setStyleSheet("background-image: url(images/h.png);");
     // se ajustan los margenes
     gameLayoutCompetitive.setVerticalSpacing(75);
     gameLayoutCompetitive.setContentsMargins(10, 10, 10, 10);
 
-//////////
     const int totalPairs = 8;
-
-/////////
-
     // Cronómetro
     //QLabel timerLabelCompetitive("TIME : 30");
     QLabel timerLabelCompetitive("TIME : 30");
@@ -1468,7 +1464,7 @@ int main(int argc, char *argv[]) {
 
     // Subventana para mostrar resultados
     QWidget resultWindowCompetitive;
-    resultWindowCompetitive.setStyleSheet("background-image: url(images/space.jpg);"); // Aplica el mismo fondo
+    resultWindowCompetitive.setStyleSheet("background-image: url(images/h.png);"); // Aplica el mismo fondo
     QVBoxLayout resultLayoutCompetitive(&resultWindowCompetitive);
     QLabel resultLabelCompetitive;
     resultLabelCompetitive.setAlignment(Qt::AlignCenter);
@@ -1637,7 +1633,7 @@ int main(int argc, char *argv[]) {
 
     // Subventana para mostrar resultados
     QWidget resultWindowInterCompetitive;
-    resultWindowInterCompetitive.setStyleSheet("background-image: url(images/space.jpg);");
+    resultWindowInterCompetitive.setStyleSheet("background-image: url(images/b.png);");
     QVBoxLayout resultLayoutInterCompetitive(&resultWindowInterCompetitive);
     QLabel resultLabelInterCompetitive;
     resultLabelInterCompetitive.setAlignment(Qt::AlignCenter);
@@ -1803,7 +1799,7 @@ int main(int argc, char *argv[]) {
 
     // Subventana para mostrar resultados
     QWidget resultWindowHardCompetitive;
-    resultWindowHardCompetitive.setStyleSheet("background-image: url(images/space.jpg);");
+    resultWindowHardCompetitive.setStyleSheet("background-image: url(images/blue2.jpg);");
     QVBoxLayout resultLayoutHardCompetitive(&resultWindowHardCompetitive);
     QLabel resultLabelHardCompetitive;
     resultLabelHardCompetitive.setAlignment(Qt::AlignCenter);

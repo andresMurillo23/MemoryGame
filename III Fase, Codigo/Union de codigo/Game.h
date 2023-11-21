@@ -12,7 +12,7 @@
       void pacifico(Memory*);
       void competitivo(Memory*);
       void multijugador(Memory*);
-      void timer(); 
+      int timer(); 
       ~Game ();	// Destroy t
  };
  #endif

@@ -84,7 +84,12 @@ long Memory::get( int pos ) {
 void Memory::print() {
     if (this->size == 16) {
         for (int r = 0; r < this->size; r++) {
-            cout << this->get(r) << " ";
+            if(this->get(r)==20){
+                cout<< "[X]";
+            }else{
+                cout<< "[]";
+            }
+            //cout << this->get(r) << " ";
             if (r == 3 || r == 7 || r == 11) {
                 cout << "\n" << endl;
             }
@@ -92,7 +97,11 @@ void Memory::print() {
         cout << endl;
     } else if (this->size == 24) {
         for (int r = 0; r < this->size; r++) {
-            cout << this->get(r)<<" ";
+             if(this->get(r)==20){
+                 cout<< "[X]";
+            }else{
+                cout<< "[]";
+            }
             if (r == 5 || r == 11 || r == 17) {
                 cout << "\n" << endl;
             }
@@ -100,7 +109,11 @@ void Memory::print() {
         cout << endl;
     } else if (this->size == 30) {
         for (int r = 0; r < this->size; r++) {
-            cout << this->get(r)<< " ";
+           if(this->get(r)==20){
+                cout<< "[X]";
+            }else{
+                cout<< "[]";
+            }
             if (r == 5 || r == 11 || r == 17 || r == 23) {
                 cout << "\n" << endl;
             }
@@ -121,8 +134,8 @@ long Memory::verify(int x,int y){
         }
      }
      if (result == 1){
-        this->set(x, 9);
-        this->set(y, 9);
+        this->set(x, 20);
+        this->set(y, 20);
      }
      return result; 
 }
@@ -178,7 +191,7 @@ void Memory::fillMatrix(){
 int Memory::completeMatrix(){
     int result =0; 
     for (int i = 0; i < size; i++) {
-        if(matrix[i]==9){
+        if(matrix[i]==20){
             result++;
         }
     }

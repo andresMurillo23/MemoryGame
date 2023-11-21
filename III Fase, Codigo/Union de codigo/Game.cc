@@ -70,13 +70,13 @@ void Game::pacifico(Memory * matrix){
  * Timer del modo competitivo 
  *  
 **/
-void Game::timer(){
+int Game::timer(){
     int segundo =59; 
-    int minuto=5; 
+    int minuto=0; 
     while(1==1){
-      system("clear"); 
-      cout<<"                                                       Timer"<<endl; 
-        cout<< "                                                         " <<minuto<<":"<<segundo<<endl; 
+    //   system("clear"); 
+    //   cout<<"                                                       Timer"<<endl; 
+    //     cout<< "                                                         " <<minuto<<":"<<segundo<<endl; 
         sleep_for(seconds(1));   
         segundo--; 
         if(segundo==0){
@@ -84,6 +84,7 @@ void Game::timer(){
             segundo = 59; 
         }
         }
+        return segundo; 
 }
 /**
  * Metodo logico del juego en modo competitivo
@@ -146,11 +147,13 @@ void Game::multijugador(Memory * matrix){
         }else{
             cout << "Vuelva a intentar " << endl; 
         }
+        matrix->print(); 
+        resultado = matrix->completeMatrix();
         cout << "JUGADOR 2 DIGITE LAS POSICIONES DE LAS CARTAS QUE DESEA VOLTEAR" << endl;
         cin >> posx;
         cin >> posy;
         res = matrix->verify(posx,posy); 
-
+        
         if (res) {
 
             countJ2++; 

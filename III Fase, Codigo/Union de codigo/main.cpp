@@ -94,7 +94,7 @@ int main(int argc, char *argv[]) {
     mainLayout.addWidget(&buttonSalir);
 
     // Ajustar el tamaño de la imagen de fondo al tamaño de la ventana
-    window.setStyleSheet("background-image: url(images/spaceB.png);");
+    window.setStyleSheet("background-image: url(images/homeDef.jpg);");
 //+-------------------------------------------------------------------------------------------------+
 //|                                      VENTANA DE CREDITOS                                        |
 //+-------------------------------------------------------------------------------------------------+
@@ -115,7 +115,7 @@ int main(int argc, char *argv[]) {
     creditLayout.addWidget(&backButton, 0, Qt::AlignCenter);
     creditLayout.addStretch();
 
-    creditWindow.setStyleSheet("background-image: url(images/spaceB.png);");
+    creditWindow.setStyleSheet("background-image: url(images/homeDef.jpg);");
     creditWindow.resize(1400, 800); // Configura el tamaño de la ventana de créditos
 
     QObject::connect(&buttonCreditos, &QPushButton::clicked, [&](){
@@ -161,7 +161,7 @@ int main(int argc, char *argv[]) {
     instructionLayout.addWidget(&instructionBackButton, 0, Qt::AlignCenter);
     instructionLayout.addStretch();
 
-    instructionWindow.setStyleSheet("background-image: url(images/spaceB.png);");
+    instructionWindow.setStyleSheet("background-image: url(images/homeDef.jpg);");
     instructionWindow.resize(1400, 800); // Tamaño de la ventana de instrucciones
 
     QObject::connect(&buttonOpciones, &QPushButton::clicked, [&](){
@@ -218,7 +218,7 @@ int main(int argc, char *argv[]) {
     modeSelectLayout.addWidget(&buttonModeSalir, 0, Qt::AlignCenter);
     modeSelectLayout.addStretch();
 
-    modeSelectWindow.setStyleSheet("background-image: url(images/spaceB.png);");
+    modeSelectWindow.setStyleSheet("background-image: url(images/homeDef.jpg);");
     modeSelectWindow.resize(1400, 800);
 
     QObject::connect(&buttonModeSalir, &QPushButton::clicked, [&](){
@@ -275,7 +275,7 @@ int main(int argc, char *argv[]) {
     difficultySelectLayout.addWidget(&buttonDifficultySalir, 0, Qt::AlignCenter);
     difficultySelectLayout.addStretch();
 
-    difficultySelectWindow.setStyleSheet("background-image: url(images/spaceB.png);");
+    difficultySelectWindow.setStyleSheet("background-image: url(images/homeDef.jpg);");
     difficultySelectWindow.resize(1400, 800);
 
     QObject::connect(&buttonDifficultySalir, &QPushButton::clicked, [&](){
@@ -757,11 +757,11 @@ int main(int argc, char *argv[]) {
     // Etiqueta de felicitación
     QLabel *congratulationsLabel = new QLabel("FIN DEL JUEGO");
     congratulationsLabel->setAlignment(Qt::AlignCenter);
-    congratulationsLabel->setStyleSheet("background: transparent; font-size: 30px; color: white;");
+    congratulationsLabel->setStyleSheet("background: transparent; font-size: 60px; color: white;");
     congratulationsLayout->addWidget(congratulationsLabel, 0, Qt::AlignCenter); // Alinea la etiqueta al centro
 
     // Estilo de los botones
-    QString congratulationsButtonStyle = "font-size: 20px; background-color: #4CAF50; border-radius: 10px; color: white; padding: 10px;";
+    QString congratulationsButtonStyle = "font-size: 30px; background-color: #4CAF50; border-radius: 10px; color: white; padding: 10px;";
 
     // Layout horizontal para los botones
     QHBoxLayout *buttonsLayout = new QHBoxLayout();
@@ -769,13 +769,13 @@ int main(int argc, char *argv[]) {
 
     // Botón para volver a jugar
     QPushButton *buttonReplay = new QPushButton("Volver a Jugar");
-    buttonReplay->setFixedSize(200, 50);
+    buttonReplay->setFixedSize(250, 75);
     buttonReplay->setStyleSheet(congratulationsButtonStyle);
     buttonsLayout->addWidget(buttonReplay, 0, Qt::AlignCenter);
 
     // Botón para salir del juego
     QPushButton *buttonExit = new QPushButton("Salir del Juego");
-    buttonExit->setFixedSize(200, 50);
+    buttonExit->setFixedSize(250, 75);
     buttonExit->setStyleSheet(congratulationsButtonStyle);
     buttonsLayout->addWidget(buttonExit, 0, Qt::AlignCenter);
 
@@ -795,7 +795,7 @@ int main(int argc, char *argv[]) {
 
     // Configuración final de la ventana de felicitación
     congratulationsWindow.setWindowTitle("¡Victoria!");
-    congratulationsWindow.setStyleSheet("background-image: url(images/spaceB.png);"); // Asegúrate de que la ruta de la imagen sea correcta
+    congratulationsWindow.setStyleSheet("background-image: url(images/homeDef.jpg);"); // Asegúrate de que la ruta de la imagen sea correcta
     congratulationsWindow.resize(1400, 800); // Establece el mismo tamaño que la ventana de instrucciones
     //congratulationsWindow.show();
 
@@ -848,7 +848,7 @@ int main(int argc, char *argv[]) {
     
     difficultySelectMultiplayerLayout.addStretch();
 
-    difficultySelectMultiplayerWindow.setStyleSheet("background-image: url(images/spaceB.png);");
+    difficultySelectMultiplayerWindow.setStyleSheet("background-image: url(images/homeDef.jpg);");
     difficultySelectMultiplayerWindow.resize(1400, 800);
 
     QObject::connect(&buttonDifficultyMultiplayerSalir, &QPushButton::clicked, [&](){
@@ -925,7 +925,7 @@ int main(int argc, char *argv[]) {
     ///// SUBVENTANA PARA MOSTRAR GANADORES 
 
     QWidget resultWindow;
-    resultWindow.setStyleSheet("background-image: url(images/space.jpg); background-repeat: no-repeat; background-position: center;");
+    resultWindow.setStyleSheet("background-image: url(images/h.png);");
 
     QVBoxLayout resultLayout;
     resultWindow.setLayout(&resultLayout);
@@ -1105,7 +1105,7 @@ int main(int argc, char *argv[]) {
     ///// SUBVENTANA PARA MOSTRAR GANADORES 
 
     QWidget resultWindowInterMulti;
-    resultWindowInterMulti.setStyleSheet("background-image: url(images/space.jpg); background-repeat: no-repeat; background-position: center;");
+    resultWindowInterMulti.setStyleSheet("background-image: url(images/b.png);");
 
     QVBoxLayout resultInterMulLayout;
     resultWindowInterMulti.setLayout(&resultInterMulLayout);
@@ -1278,7 +1278,7 @@ int main(int argc, char *argv[]) {
 
     // Subventana para mostrar ganadores
     QWidget resultWindowHardMulti;
-    resultWindowHardMulti.setStyleSheet("background-image: url(images/space.jpg); background-repeat: no-repeat; background-position: center;");
+    resultWindowHardMulti.setStyleSheet("background-image: url(images/blue2.jpg);");
 
     QVBoxLayout resultHardMulLayout;
     resultWindowHardMulti.setLayout(&resultHardMulLayout);
@@ -1433,7 +1433,7 @@ int main(int argc, char *argv[]) {
     difficultySelectCompetitiveLayout.addWidget(&buttonDifficultyCompetitiveSalir, 0, Qt::AlignCenter);
     difficultySelectCompetitiveLayout.addStretch();
 
-    difficultySelectCompetitiveWindow.setStyleSheet("background-image: url(images/spaceB.png);");
+    difficultySelectCompetitiveWindow.setStyleSheet("background-image: url(images/homeDef.jpg);");
     difficultySelectCompetitiveWindow.resize(1400, 800);
 
     // Conexiones de los botones

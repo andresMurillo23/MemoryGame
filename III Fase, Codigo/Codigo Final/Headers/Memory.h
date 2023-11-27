@@ -1,0 +1,25 @@
+#ifndef _MEMORY
+#define _MEMORY
+
+class Memory {
+
+    public:
+        Memory ( int);		// Create the memoryMatrix, it uses malloc
+        ~Memory ();				// Destroy the memory game matrix, free
+        void allSet( long );		// Set the entire vector to specific value
+        void set( int,  long );		// Set a position with specific value
+        long get( int);			// Get a specific position
+        void print();				// Print the vector to stdout
+        long verify(int,int);    // Verify game cards
+        void fillMatrix(); 
+        int completeMatrix();
+        void resetGame();
+        long getElement(int);
+        
+    private:
+        int size; 
+        long * matrix;			// vector address
+
+
+};
+#endif

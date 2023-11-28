@@ -818,7 +818,7 @@ int main(int argc, char *argv[]) {
 
     difficultySelectMultiplayerLayout.addSpacing(20); // Añadir espaciado entre los botones
 
-    // Botones de selección de dificultad para multijugador
+    // Botones de selección de dificu950gameWindowltad para multijugador
     QPushButton buttonFacilMultiplayer("FACIL");
     buttonFacilMultiplayer.setFixedSize(200, 60);
     buttonFacilMultiplayer.setStyleSheet(buttonStyle);
@@ -849,13 +849,12 @@ int main(int argc, char *argv[]) {
     difficultySelectMultiplayerLayout.addStretch();
 
     difficultySelectMultiplayerWindow.setStyleSheet("background-image: url(images/homeDef.jpg);");
-    difficultySelectMultiplayerWindow.resize(1400, 800);
+    difficultySelectMultiplayerWindow.resize(1650, 950);
 
     QObject::connect(&buttonDifficultyMultiplayerSalir, &QPushButton::clicked, [&](){
         difficultySelectMultiplayerWindow.hide();
         modeSelectWindow.show();
     });
-
 
 //+-------------------------------------------------------------------------------------------------+
 //|                       VENTANA DE MODO DE JUEGO FACIL MULTIJUGADOR                               |

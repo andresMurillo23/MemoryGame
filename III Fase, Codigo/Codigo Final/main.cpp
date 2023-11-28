@@ -907,10 +907,6 @@ int main(int argc, char *argv[]) {
                             if (currentPlayer == 1) scorePlayer1++;
                             else scorePlayer2++;
 
-                            // Cambiar jugador
-                            currentPlayer = (currentPlayer == 1) ? 2 : 1;
-                            currentPlayerLabel.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayer));
-
                             // Verifica si se han encontrado todas las parejas
                             if (pairsFoundMulEasy == imagesMulEasy.size()) { 
 
@@ -938,8 +934,12 @@ int main(int argc, char *argv[]) {
                             buttonsMulEasy[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesMulEasy.clear();
                             flippedCountMulEasy = 0;
+                            // currentPlayer = (currentPlayer == 1) ? 2 : 1;
+                            // currentPlayerLabel.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayer));
+                            // Cambia el jugador solo si no encuentran una pareja
                             currentPlayer = (currentPlayer == 1) ? 2 : 1;
                             currentPlayerLabel.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayer));
+                
                         });
                     }
                 }
@@ -1059,7 +1059,6 @@ int main(int argc, char *argv[]) {
                     int firstCardIndex = flippedIndicesMulIntermediate[0];
                     int secondCardIndex = flippedIndicesMulIntermediate[1];
 
-                    // Verifica si las dos cartas seleccionadas hacen match
                     bool match = memoryGameMulIntermediate.verify(firstCardIndex, secondCardIndex);
 
                     if (match) {
@@ -1069,15 +1068,10 @@ int main(int argc, char *argv[]) {
                             buttonsMulIntermediate[secondCardIndex]->setVisible(false);
                             flippedIndicesMulIntermediate.clear();
                             flippedCountMulIntermediate = 0;
-                            pairsFoundMulIntermediate++; // Incrementa el contador de parejas encontradas
+                            pairsFoundMulIntermediate++;
 
-                            // Incrementa el puntaje del jugador actual
-                            if (currentPlayerIntermediate == 1) scorePlayer1++;
-                            else scorePlayer2++;
-
-                            // Cambiar jugador
-                            currentPlayerIntermediate = (currentPlayerIntermediate == 1) ? 2 : 1;
-                            currentPlayerLabelIntermediate.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayer));
+                            if (currentPlayerIntermediate == 1) scorePlayer1Intermediate++;
+                            else scorePlayer2Intermediate++;
 
                             // Verifica si se han encontrado todas las parejas
                             if (pairsFoundMulIntermediate == imagesMulIntermediate.size()) { // Ajuste para 24 cartas
@@ -1105,6 +1099,8 @@ int main(int argc, char *argv[]) {
                             buttonsMulIntermediate[secondCardIndex]->setProperty("flipped", false);
                             flippedIndicesMulIntermediate.clear();
                             flippedCountMulIntermediate = 0;
+
+                            // Cambia el jugador si no encuentran una pareja
                             currentPlayerIntermediate = (currentPlayerIntermediate == 1) ? 2 : 1;
                             currentPlayerLabelIntermediate.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayerIntermediate));
                         });
@@ -1240,10 +1236,6 @@ int main(int argc, char *argv[]) {
                             // Incrementa el puntaje del jugador actual
                             if (currentPlayerHard == 1) scorePlayer1Hard++;
                             else scorePlayer2Hard++;
-
-                            // Cambiar jugador
-                            currentPlayerHard = (currentPlayerHard == 1) ? 2 : 1;
-                            currentPlayerLabelHard.setText(QString("TURNO DEL JUGADOR %1").arg(currentPlayerHard));
 
                             // Verifica si se han encontrado todas las parejas
                             if (pairsFoundMulHard == 15) {

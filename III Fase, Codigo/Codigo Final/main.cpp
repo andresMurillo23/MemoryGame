@@ -678,9 +678,10 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(7); 
     });
 
-//+-------------------------------------------------------------------------------------------------+
-//|                                  VENTANA DE FELICITACIONES                                      |
-//+-------------------------------------------------------------------------------------------------+
+        
+    //+-------------------------------------------------------------------------------------------------+
+    //|                                  VENTANA DE FELICITACIONES                                      |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget congratulationsWindow;
     QVBoxLayout *congratulationsLayout = new QVBoxLayout(&congratulationsWindow); // Layout vertical principal para la ventana de felicitación
 
@@ -691,7 +692,7 @@ int main(int argc, char *argv[]) {
     congratulationsLayout->addWidget(congratulationsLabel, 0, Qt::AlignCenter); // Alinea la etiqueta al centro
 
     // Estilo de los botones
-    QString congratulationsButtonStyle = "font-size: 30px; background-color: #4CAF50; border-radius: 10px; color: white; padding: 10px;";
+    QString congratulationsButtonStyle = "font-size: 26px; background-color: #4CAF50; border-radius: 10px; color: white; padding: 10px;";
 
     // Layout horizontal para los botones
     QHBoxLayout *buttonsLayout = new QHBoxLayout();
@@ -702,6 +703,9 @@ int main(int argc, char *argv[]) {
     buttonReplay->setFixedSize(250, 75);
     buttonReplay->setStyleSheet(congratulationsButtonStyle);
     buttonsLayout->addWidget(buttonReplay, 0, Qt::AlignCenter);
+
+    // Añadir un espaciador entre los botones para aumentar la separación
+    buttonsLayout->addSpacing(50); // Ajusta el valor '50' según sea necesario para la separación deseada
 
     // Botón para salir del juego
     QPushButton *buttonExit = new QPushButton("Salir del Juego");

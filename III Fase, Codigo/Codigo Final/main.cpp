@@ -22,9 +22,9 @@ int main(int argc, char *argv[]) {
 
     QApplication app(argc, argv);
 
-//+-------------------------------------------------------------------------------------------------+
-//|                                 SE CARGA LA FUENTE DE PIXEL ART                                 |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                                 SE CARGA LA FUENTE DE PIXEL ART                                 |
+    //+-------------------------------------------------------------------------------------------------+
     int id = QFontDatabase::addApplicationFont("fonts/PixelFont.ttf");
     QStringList fontFamilies = QFontDatabase::applicationFontFamilies(id);
     if (fontFamilies.isEmpty()) {
@@ -41,9 +41,9 @@ int main(int argc, char *argv[]) {
     QStackedWidget stackedWidget;
     stackedWidget.resize(1650, 950);
 
-//+-------------------------------------------------------------------------------------------------+
-//|                              VENTANA DE PRINCIPAL DEL INICIO                                    |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                              VENTANA DE PRINCIPAL DEL INICIO                                    |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget window; 
     window.resize(1650, 950); // Ajustar el tamaño de la ventana
 
@@ -90,9 +90,10 @@ int main(int argc, char *argv[]) {
 
     // Ajustar el tamaño de la imagen de fondo al tamaño de la ventana
     window.setStyleSheet("background-image: url(InterfaceImages/homeDef.jpg);");
-//+-------------------------------------------------------------------------------------------------+
-//|                                      VENTANA DE CREDITOS                                        |
-//+-------------------------------------------------------------------------------------------------+
+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                                      VENTANA DE CREDITOS                                        |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget creditWindow;
     QVBoxLayout creditLayout(&creditWindow);
 
@@ -136,14 +137,14 @@ int main(int argc, char *argv[]) {
     QObject::connect(&buttonSalir, &QPushButton::clicked, &app, &QApplication::quit);
 
 
-//+-------------------------------------------------------------------------------------------------+
-//|                         VENTANA QUE CONTIENE LAS INSTRUCCIONES                                  |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                         VENTANA QUE CONTIENE LAS INSTRUCCIONES                                  |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget instructionWindow;
     QVBoxLayout instructionLayout(&instructionWindow);
 
     instructionLayout.addSpacing(180);
-    QLabel instructionLabel("INSTRUCCIONES DEL JUEGO DE MEMORIA \n\n PACIFICO \nEste modo muestra, tres niveles de dificultad, facil [4x4], intermedio [4x6], dificl [5x6] \n\n MULTIJUGADOR \n Este modo de jueg muestra de igual forma tres dificultades, las cuales son para dos jugadores, \n cada jugador tiene unicamente un turno, posteriormete sigue el otro \n\n COMPETITIVO \n Contiene tres dificultades las cuales se ven diferenciadas por la dimension de la matriz, \n y ademas un cronometro, facil[30s], intermedio [1:00min], dificil[1:30min] \n\n Objetivo: Empareja todas las cartas en el menor número de intentos");
+    QLabel instructionLabel("INSTRUCCIONES DEL JUEGO DE MEMORIA \n\n PACIFICO \nEste modo muestra, tres niveles de dificultad, facil [4x4], intermedio [4x6], dificl [5x6] \n\n MULTIJUGADOR \n Este modo de jueg muestra de igual forma tres dificultades, las cuales son para dos jugadores, \n si un jugador acierta, continua su turno hasta que falle, posteriormete sigue el otro \n\n COMPETITIVO \n Contiene tres dificultades las cuales se ven diferenciadas por la dimension de la matriz, \n y ademas un cronometro, facil[30s], intermedio [1:00min], dificil[1:30min] \n\n Objetivo: Empareja todas las cartas en el menor número de intentos");
     instructionLabel.setAlignment(Qt::AlignCenter);
     instructionLabel.setStyleSheet("font-size: 24px; background: transparent; color: white;");
     instructionLayout.addWidget(&instructionLabel);
@@ -167,9 +168,9 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(0);
     });
 
-//+-------------------------------------------------------------------------------------------------+
-//|                             VENTANA DE SELECCIONAR MODO DE JUEGO                                |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                             VENTANA DE SELECCIONAR MODO DE JUEGO                                |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget modeSelectWindow;
     QVBoxLayout modeSelectLayout(&modeSelectWindow); // Layout vertical
 
@@ -223,9 +224,9 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(3);
     });
 
-//+-------------------------------------------------------------------------------------------------+
-//|                       VENTANA DE SELECCIONAR DIFICULTAD PACIFICO                                |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                       VENTANA DE SELECCIONAR DIFICULTAD PACIFICO                                |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget difficultySelectWindow;
     QVBoxLayout difficultySelectLayout(&difficultySelectWindow); // Layout vertical
 
@@ -291,10 +292,10 @@ int main(int argc, char *argv[]) {
     QObject::connect(&buttonPacifico2, &QPushButton::clicked, [&](){
         stackedWidget.setCurrentIndex(16);
     });
-    
-//+-------------------------------------------------------------------------------------------------+
-//|                                      ventanas en el stack                                       |
-//+-------------------------------------------------------------------------------------------------+
+        
+    //+-------------------------------------------------------------------------------------------------+
+    //|                                      ventanas en el stack                                       |
+    //+-------------------------------------------------------------------------------------------------+
     stackedWidget.addWidget(&window);                   // Índice 0:
     stackedWidget.addWidget(&creditWindow);             // Índice 1: 
     stackedWidget.addWidget(&instructionWindow);        // Índice 2: 
@@ -303,9 +304,9 @@ int main(int argc, char *argv[]) {
     stackedWidget.show();
     window.resize(1650, 950);
     window.show();
-//+-------------------------------------------------------------------------------------------------+
-//|                            VENTANA DE MODO DE JUEGO FACIL                                       |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                            VENTANA DE MODO DE JUEGO FACIL                                       |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget gameWindow;
     QGridLayout gameLayout;
     gameWindow.setLayout(&gameLayout);
@@ -432,9 +433,9 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(5); 
     });
 
-//+-------------------------------------------------------------------------------------------------+
-//|                          VENTANA DE MODO DE JUEGO INTERMEDIO                                    |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                          VENTANA DE MODO DE JUEGO INTERMEDIO                                    |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget gameWindowIntermediate;
     QGridLayout gameLayoutIntermediate;
     gameWindowIntermediate.setLayout(&gameLayoutIntermediate);
@@ -555,9 +556,9 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(6);
     });
     
-//+-------------------------------------------------------------------------------------------------+
-//|                             VENTANA DE MODO DE JUEGO DIFICIL                                    |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                             VENTANA DE MODO DE JUEGO DIFICIL                                    |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget gameWindowHard;
     QGridLayout gameLayoutHard;
     gameWindowHard.setLayout(&gameLayoutHard);
@@ -678,7 +679,6 @@ int main(int argc, char *argv[]) {
         stackedWidget.setCurrentIndex(7); 
     });
 
-        
     //+-------------------------------------------------------------------------------------------------+
     //|                                  VENTANA DE FELICITACIONES                                      |
     //+-------------------------------------------------------------------------------------------------+
@@ -735,7 +735,6 @@ int main(int argc, char *argv[]) {
     //+-------------------------------------------------------------------------------------------------+
     //|                 VENTANA DE SELECCIONAR DIFICULTAD PARA MODO MULTIJUGADOR                        |
     //+-------------------------------------------------------------------------------------------------+
-    
     QWidget difficultySelectMultiplayerWindow;
     QVBoxLayout difficultySelectMultiplayerLayout(&difficultySelectMultiplayerWindow); // Layout vertical
 
@@ -788,11 +787,9 @@ int main(int argc, char *argv[]) {
         modeSelectWindow.show();
     });
 
-
-//+-------------------------------------------------------------------------------------------------+
-//|                       VENTANA DE MODO DE JUEGO FACIL MULTIJUGADOR                               |
-//+-------------------------------------------------------------------------------------------------+
-
+    //+-------------------------------------------------------------------------------------------------+
+    //|                       VENTANA DE MODO DE JUEGO FACIL MULTIJUGADOR                               |
+    //+-------------------------------------------------------------------------------------------------+
     QWidget gameWindowMultiplayer;
     QVBoxLayout mainLayoutMul;
     QGridLayout gameMultiplayerLayout;
@@ -1348,7 +1345,6 @@ int main(int argc, char *argv[]) {
         modeSelectWindow.show(); 
     });
 
-
     //+-------------------------------------------------------------------------------------------------+
     //|                            VENTANA DE MODO FACIL COMPETITIVO                                    |
     //+-------------------------------------------------------------------------------------------------+
@@ -1358,7 +1354,7 @@ int main(int argc, char *argv[]) {
     gameLayoutCompetitive.setVerticalSpacing(75);
     gameLayoutCompetitive.setContentsMargins(10, 10, 10, 10);
     const int totalPairs = 8;
-    QLabel timerLabelCompetitive("TIME : 30");
+    QLabel timerLabelCompetitive("TIME : 50");
     timerLabelCompetitive.setAlignment(Qt::AlignCenter);
     timerLabelCompetitive.setStyleSheet("font-size: 40px; color: white; background-color: transparent;");
     gameLayoutCompetitive.addWidget(&timerLabelCompetitive, 0, 0, 1, 4, Qt::AlignCenter);
@@ -1374,7 +1370,7 @@ int main(int argc, char *argv[]) {
 
     QTimer timerCompetitive;
     timerCompetitive.setInterval(1000);
-    int timeLeftCompetitive = 30;
+    int timeLeftCompetitive = 50;
     int pairsFoundCompetitive = 0;
     QVector<QPixmap> imagesEasyComp;
 
@@ -1392,8 +1388,8 @@ int main(int argc, char *argv[]) {
     
     auto resetGameCompetitive = [&]() {
         memoryGame.fillMatrix(); 
-        timeLeftCompetitive = 30; // Restablece el tiempo
-        timerLabelCompetitive.setText("TIME : 30"); // Restablece el texto del cronómetro
+        timeLeftCompetitive = 50; // Restablece el tiempo
+        timerLabelCompetitive.setText("TIME : 50"); // Restablece el texto del cronómetro
         pairsFoundCompetitive = 0; // Restablece el contador de parejas encontradas
 
         for (auto &button : buttonsCompetitive) {
@@ -1432,9 +1428,10 @@ int main(int argc, char *argv[]) {
         buttonsCompetitive[i]->setIcon(QIcon(backImage)); 
         buttonsCompetitive[i]->setIconSize(QSize(96, 96));
         buttonsCompetitive[i]->setProperty("flipped", false);
-        int row = i / 4;
+        int row = i / 4 + 1;
         int col = i % 4;
-        gameLayoutCompetitive.addWidget(buttonsCompetitive[i], row + 1, col); // +1 para dejar espacio para el cronómetro
+        gameLayoutCompetitive.addWidget(buttonsCompetitive[i], row, col);
+
 
         QObject::connect(buttonsCompetitive[i], &QPushButton::clicked, [&, i]() {
             if (flippedCountCompetitive < 2 && !buttonsCompetitive[i]->property("flipped").toBool()) {
@@ -1461,7 +1458,6 @@ int main(int argc, char *argv[]) {
                             flippedIndicesCompetitive.clear();
                             flippedCountCompetitive = 0;
                             pairsFoundCompetitive++; // Incrementa el contador de parejas encontradas
-
                             
                             if (pairsFoundCompetitive == totalPairs) {
                                 timerCompetitive.stop();
@@ -1473,8 +1469,8 @@ int main(int argc, char *argv[]) {
                                     stackedWidget.setCurrentIndex(8); // Cambia a la ventana inicial o de selección de modo
                                 });
                             }
-
                         });
+
                     } else {
                         // Si no hacen match, inicia un temporizador para voltear las cartas boca abajo después de 2 segundos
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
@@ -1506,8 +1502,8 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(&buttonFacilCompetitive, &QPushButton::clicked, [&](){
         stackedWidget.setCurrentIndex(17); 
-        timeLeftCompetitive = 30; // Restablece el tiempo cada vez que se inicia el juego
-        timerLabelCompetitive.setText("TIME : 30"); // Restablece el texto del cronómetro
+        timeLeftCompetitive = 50; // Restablece el tiempo cada vez que se inicia el juego
+        timerLabelCompetitive.setText("TIME : 50"); // Restablece el texto del cronómetro
         timerCompetitive.start();
     });
 
@@ -1521,7 +1517,7 @@ int main(int argc, char *argv[]) {
     gameLayoutInterCompetitive.setContentsMargins(10, 10, 10, 10);
     const int totalPairsInterCompetitive = 12;
 
-    QLabel timerLabelInterCompetitive("TIME : 1:00");
+    QLabel timerLabelInterCompetitive("TIME : 1:20");
     timerLabelInterCompetitive.setAlignment(Qt::AlignCenter);
     timerLabelInterCompetitive.setStyleSheet("font-size: 40px; color: white; background-color: transparent;");
     gameLayoutInterCompetitive.addWidget(&timerLabelInterCompetitive, 0, 0, 1, 6, Qt::AlignCenter);
@@ -1537,7 +1533,7 @@ int main(int argc, char *argv[]) {
 
     QTimer timerInterCompetitive;
     timerInterCompetitive.setInterval(1000);
-    int timeLeftInterCompetitive = 60;
+    int timeLeftInterCompetitive = 80;
     int pairsFoundInterCompetitive = 0;
 
     // Carga de imágenes
@@ -1559,7 +1555,7 @@ int main(int argc, char *argv[]) {
     auto resetGameInterCompetitive = [&]() {
         memoryGameIntermediate.fillMatrix();
         timeLeftInterCompetitive = 60;
-        timerLabelInterCompetitive.setText("TIME : 1:00");
+        timerLabelInterCompetitive.setText("TIME : 1:20");
         pairsFoundInterCompetitive = 0;
 
         for (auto &button : buttonsInterCompetitive) {
@@ -1668,15 +1664,14 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(&buttonIntermedioCompetitive, &QPushButton::clicked, [&](){
         stackedWidget.setCurrentIndex(19);
-        timeLeftInterCompetitive = 60; // Restablece el tiempo
-        timerLabelInterCompetitive.setText("TIME : 1:00"); // Restablece el texto del cronómetro
+        timeLeftInterCompetitive = 80; // Restablece el tiempo
+        timerLabelInterCompetitive.setText("TIME : 1:20"); // Restablece el texto del cronómetro
         timerInterCompetitive.start(); 
     });
 
     //+-------------------------------------------------------------------------------------------------+
     //|                                VENTANA DE MODO DIFÍCIL COMPETITIVO                              |
     //+-------------------------------------------------------------------------------------------------+
-
     QWidget gameWindowHardCompetitive;
     QGridLayout gameLayoutHardCompetitive(&gameWindowHardCompetitive);
     gameWindowHardCompetitive.setStyleSheet("background-image: url(InterfaceImages/blue2.jpg);");
@@ -1685,7 +1680,7 @@ int main(int argc, char *argv[]) {
     const int totalPairsHardCompetitive = 15;
 
     // Cronómetro
-    QLabel timerLabelHardCompetitive("TIME : 45");
+    QLabel timerLabelHardCompetitive("TIME : 1:50");
     timerLabelHardCompetitive.setAlignment(Qt::AlignCenter);
     timerLabelHardCompetitive.setStyleSheet("font-size: 40px; color: white; background-color: transparent;");
     gameLayoutHardCompetitive.addWidget(&timerLabelHardCompetitive, 0, 0, 1, 6, Qt::AlignCenter);
@@ -1701,7 +1696,7 @@ int main(int argc, char *argv[]) {
 
     QTimer timerHardCompetitive;
     timerHardCompetitive.setInterval(1000);
-    int timeLeftHardCompetitive = 90;
+    int timeLeftHardCompetitive = 110;
     int pairsFoundHardCompetitive = 0;
 
     // Carga de imágenes
@@ -1721,8 +1716,8 @@ int main(int argc, char *argv[]) {
 
     auto resetGameHardCompetitive = [&]() {
         memoryGameHard.fillMatrix();
-        timeLeftHardCompetitive = 90;
-        timerLabelHardCompetitive.setText("TIME : 1:30");
+        timeLeftHardCompetitive = 110;
+        timerLabelHardCompetitive.setText("TIME : 1:50");
         pairsFoundHardCompetitive = 0;
 
         for (auto &button : buttonsHardCompetitive) {
@@ -1828,15 +1823,15 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(&buttonDificilCompetitive, &QPushButton::clicked, [&](){
         stackedWidget.setCurrentIndex(21); 
-        timeLeftHardCompetitive = 90; // Restablece el tiempo
-        timerLabelHardCompetitive.setText("TIME : 1:30"); // Restablece el texto del cronómetro
+        timeLeftHardCompetitive = 110; // Restablece el tiempo
+        timerLabelHardCompetitive.setText("TIME : 1:50"); // Restablece el texto del cronómetro
         timerHardCompetitive.start();
     });
 
 
-//+-------------------------------------------------------------------------------------------------+
-//|                                      VENTANAS DEL STACK                                         |
-//+-------------------------------------------------------------------------------------------------+
+    //+-------------------------------------------------------------------------------------------------+
+    //|                                      VENTANAS DEL STACK                                         |
+    //+-------------------------------------------------------------------------------------------------+
     stackedWidget.addWidget(&gameWindow);                           // Indice: 5 
     stackedWidget.addWidget(&gameWindowIntermediate);               // Indice: 6 
     stackedWidget.addWidget(&gameWindowHard);                       // Indice: 7

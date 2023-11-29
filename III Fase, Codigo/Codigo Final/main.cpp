@@ -945,6 +945,9 @@ int main(int argc, char *argv[]) {
                             flippedIndicesMulEasy.clear();
                             flippedCountMulEasy = 0;
                             pairsFoundMulEasy++; // Incrementa el contador de parejas encontradas
+                            
+                            if (currentPlayer == 1) scorePlayer1++;
+                            else scorePlayer2++;
 
                             // Verifica si se han encontrado todas las parejas
                             if (pairsFoundMulEasy == imagesMulEasy.size()) { 

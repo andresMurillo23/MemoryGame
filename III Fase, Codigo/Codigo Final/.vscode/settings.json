@@ -3,6 +3,7 @@
     "files.associations": {
         "qgridlayout": "cpp",
         "qdesktopwidget": "cpp",
-        "iostream": "cpp"
+        "iostream": "cpp",
+        "qmessagebox": "cpp"
     }
 }

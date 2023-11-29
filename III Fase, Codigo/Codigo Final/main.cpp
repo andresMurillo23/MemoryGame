@@ -304,6 +304,7 @@ int main(int argc, char *argv[]) {
     stackedWidget.show();
     window.resize(1650, 950);
     window.show();
+
     //+-------------------------------------------------------------------------------------------------+
     //|                            VENTANA DE MODO DE JUEGO FACIL                                       |
     //+-------------------------------------------------------------------------------------------------+
@@ -343,17 +344,18 @@ int main(int argc, char *argv[]) {
 
         for (auto &button : buttons) {
             button->setVisible(true);
-            //button->setIcon(QIcon());
-            button->setIcon(QIcon(backImage));////////////////
+            button->setIcon(QIcon(backImage));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;"); // Restablece el estilo del botón
+            button->setProperty("matched", false); // Elimina la marca de emparejado
         }
     };
 
     for (int i = 0; i < 16; ++i) {
-        buttons[i] = new QPushButton(&gameWindow); // Asegúrate de crear el botón con 'new'
+        buttons[i] = new QPushButton(&gameWindow); 
         buttons[i]->setFixedSize(100, 100);
-        buttons[i]->setStyleSheet("background-color: black;");
+        buttons[i]->setStyleSheet("background-color: white;");
         buttons[i]->setIcon(QIcon(backImage)); 
         buttons[i]->setIconSize(QSize(96, 96));
         buttons[i]->setProperty("flipped", false); // Inicializa la propiedad 'flipped'
@@ -375,6 +377,7 @@ int main(int argc, char *argv[]) {
                 flippedIndices.push_back(i);
                 flippedCount++;
 
+
                 // Si hay dos cartas volteadas, verifica si hacen match
                 if (flippedCount == 2) {
                     int firstCardIndex = flippedIndices[0];
@@ -386,8 +389,14 @@ int main(int argc, char *argv[]) {
                     if (match) {
                         // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttons[firstCardIndex]->setVisible(false);
-                            buttons[secondCardIndex]->setVisible(false);
+                            buttons[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttons[firstCardIndex]->setEnabled(false);
+                            buttons[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttons[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttons[secondCardIndex]->setEnabled(false);
+                            buttons[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndices.clear();
                             flippedCount = 0;
                             pairsFound++; // Incrementa el contador de parejas encontradas
@@ -420,7 +429,8 @@ int main(int argc, char *argv[]) {
                 }
                 QTimer::singleShot(2000, [&]() {
                     for (auto &button : buttons) {
-                        if (button->isVisible()) {
+                        // Solo reactiva los botones que no están emparejados
+                        if (!button->property("matched").toBool()) {
                             button->setEnabled(true);
                         }
                     }
@@ -462,6 +472,7 @@ int main(int argc, char *argv[]) {
     QVector<int> flippedIndicesIntermediate; // Almacena los índices de las cartas volteadas en modo intermedio
     int flippedCountIntermediate = 0; // Cuenta las cartas que se han volteado en modo intermedio
     
+    
     // Función para reiniciar el juego en modo intermedio
     auto resetGameIntermediate = [&]() {
         memoryGameIntermediate.fillMatrix(); // Reinicia la matriz
@@ -472,6 +483,8 @@ int main(int argc, char *argv[]) {
             button->setIcon(QIcon(backImageInter));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;"); // Restablece el estilo del botón
+            button->setProperty("matched", false); // Elimina la marca de emparejado
         }
     };
 
@@ -479,7 +492,7 @@ int main(int argc, char *argv[]) {
         
         buttonsIntermediate[i] = new QPushButton(&gameWindowIntermediate);
         buttonsIntermediate[i]->setFixedSize(110, 110);
-        buttonsIntermediate[i]->setStyleSheet("background-color: black;");
+        buttonsIntermediate[i]->setStyleSheet("background-color: white;");
         buttonsIntermediate[i]->setIcon(QIcon(backImageInter)); 
         buttonsIntermediate[i]->setIconSize(QSize(105, 105));
         buttonsIntermediate[i]->setProperty("flipped", false);
@@ -506,8 +519,14 @@ int main(int argc, char *argv[]) {
                     if (match) {
                         // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsIntermediate[firstCardIndex]->setVisible(false);
-                            buttonsIntermediate[secondCardIndex]->setVisible(false);
+                            buttonsIntermediate[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsIntermediate[firstCardIndex]->setEnabled(false);
+                            buttonsIntermediate[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttonsIntermediate[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsIntermediate[secondCardIndex]->setEnabled(false);
+                            buttonsIntermediate[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndicesIntermediate.clear();
                             flippedCountIntermediate = 0;
                             pairsFoundIntermediate++; // Incrementa el contador de parejas encontradas
@@ -537,12 +556,15 @@ int main(int argc, char *argv[]) {
             // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
             else if (flippedCountIntermediate == 2) {
                 for (auto &button : buttonsIntermediate) {
-                    button->setEnabled(false);
+                    if (!button->property("matched").toBool()) {
+                        button->setEnabled(false);
+                    }
                 }
                 QTimer::singleShot(2000, [&]() {
                     for (auto &button : buttonsIntermediate) {
-                        if (button->isVisible()) {
-                            button->setEnabled(true);
+                        if (!button->property("matched").toBool()) {
+                            button->setStyleSheet(""); // Restablece el estilo por defecto
+                            button->setEnabled(true);  // Reactiva el botón
                         }
                     }
                 });
@@ -592,13 +614,15 @@ int main(int argc, char *argv[]) {
             button->setIcon(QIcon(backImageHard));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;"); // Restablece el estilo del botón
+            button->setProperty("matched", false); // Elimina la marca de emparejado
         }
     };
 
     for (int i = 0; i < 30; ++i) {
         buttonsHard[i] = new QPushButton();
         buttonsHard[i]->setFixedSize(100, 100);
-        buttonsHard[i]->setStyleSheet("background-color: black;");
+        buttonsHard[i]->setStyleSheet("background-color: white;");
         buttonsHard[i]->setIcon(QIcon(backImageHard)); 
         buttonsHard[i]->setIconSize(QSize(95, 95));
         buttonsHard[i]->setProperty("flipped", false);
@@ -626,8 +650,14 @@ int main(int argc, char *argv[]) {
                     if (match) {
                         // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsHard[firstCardIndex]->setVisible(false);
-                            buttonsHard[secondCardIndex]->setVisible(false);
+                            buttonsHard[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsHard[firstCardIndex]->setEnabled(false);
+                            buttonsHard[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttonsHard[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsHard[secondCardIndex]->setEnabled(false);
+                            buttonsHard[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndicesHard.clear();
                             flippedCountHard = 0;
                             pairsFoundHard++; // Incrementa el contador de parejas encontradas
@@ -656,12 +686,15 @@ int main(int argc, char *argv[]) {
             // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
             else if (flippedCountHard == 2) {
                 for (auto &button : buttonsHard) {
-                    button->setEnabled(false);
+                    if (!button->property("matched").toBool()) {
+                        button->setEnabled(false);
+                    }
                 }
                 QTimer::singleShot(2000, [&]() {
                     for (auto &button : buttonsHard) {
-                        if (button->isVisible()) {
-                            button->setEnabled(true);
+                        if (!button->property("matched").toBool()) {
+                            button->setStyleSheet(""); // Restablece el estilo por defecto
+                            button->setEnabled(true);  // Reactiva el botón
                         }
                     }
                 });
@@ -849,6 +882,8 @@ int main(int argc, char *argv[]) {
             button->setIcon(QIcon(backImage));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;"); // Restablece el estilo del botón
+            button->setProperty("matched", false); // Elimina la marca de emparejado
         }
     };
     // SUBVENTANA PARA MOSTRAR GANADORES 
@@ -866,7 +901,7 @@ int main(int argc, char *argv[]) {
     for (int i = 0; i < 16; ++i) {
         buttonsMulEasy[i] = new QPushButton(&gameWindowMultiplayer); // Asegúrate de crear el botón con 'new'
         buttonsMulEasy[i]->setFixedSize(100, 100);
-        buttonsMulEasy[i]->setStyleSheet("background-color: black;");
+        buttonsMulEasy[i]->setStyleSheet("background-color: white;");
         buttonsMulEasy[i]->setIcon(QIcon(backImage)); 
         buttonsMulEasy[i]->setIconSize(QSize(96, 96));
         buttonsMulEasy[i]->setProperty("flipped", false); // Inicializa la propiedad 'flipped'
@@ -899,14 +934,17 @@ int main(int argc, char *argv[]) {
                     if (match) {
                         // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsMulEasy[firstCardIndex]->setVisible(false);
-                            buttonsMulEasy[secondCardIndex]->setVisible(false);
+                            buttonsMulEasy[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsMulEasy[firstCardIndex]->setEnabled(false);
+                            buttonsMulEasy[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttonsMulEasy[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsMulEasy[secondCardIndex]->setEnabled(false);
+                            buttonsMulEasy[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndicesMulEasy.clear();
                             flippedCountMulEasy = 0;
-                            pairsFoundMulEasy++; // Incrementa el contador de parejas encontrada
-
-                            if (currentPlayer == 1) scorePlayer1++;
-                            else scorePlayer2++;
+                            pairsFoundMulEasy++; // Incrementa el contador de parejas encontradas
 
                             // Verifica si se han encontrado todas las parejas
                             if (pairsFoundMulEasy == imagesMulEasy.size()) { 
@@ -948,12 +986,15 @@ int main(int argc, char *argv[]) {
             // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
             else if (flippedCountMulEasy == 2) {
                 for (auto &button : buttonsMulEasy) {
-                    button->setEnabled(false);
+                    if (!button->property("matched").toBool()) {
+                        button->setEnabled(false);
+                    }
                 }
                 QTimer::singleShot(2000, [&]() {
                     for (auto &button : buttonsMulEasy) {
-                        if (button->isVisible()) {
-                            button->setEnabled(true);
+                        if (!button->property("matched").toBool()) {
+                            button->setStyleSheet(""); // Restablece el estilo por defecto
+                            button->setEnabled(true);  // Reactiva el botón
                         }
                     }
                 });
@@ -1019,6 +1060,8 @@ int main(int argc, char *argv[]) {
             button->setIcon(QIcon(backImageInter));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;"); // Restablece el estilo del botón
+            button->setProperty("matched", false); // Elimina la marca de emparejado
         }
     };
 
@@ -1037,7 +1080,7 @@ int main(int argc, char *argv[]) {
     for (int i = 0; i < 24; ++i) {
         buttonsMulIntermediate[i] = new QPushButton(&gameWindowMultiplayerIntermediate);
         buttonsMulIntermediate[i]->setFixedSize(110, 110);
-        buttonsMulIntermediate[i]->setStyleSheet("background-color: black;");
+        buttonsMulIntermediate[i]->setStyleSheet("background-color: white;");
         buttonsMulIntermediate[i]->setIcon(QIcon(backImageInter)); 
         buttonsMulIntermediate[i]->setIconSize(QSize(105, 105));
         buttonsMulIntermediate[i]->setProperty("flipped", false);
@@ -1065,20 +1108,25 @@ int main(int argc, char *argv[]) {
                     if (match) {
                         // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsMulIntermediate[firstCardIndex]->setVisible(false);
-                            buttonsMulIntermediate[secondCardIndex]->setVisible(false);
+                            buttonsMulIntermediate[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsMulIntermediate[firstCardIndex]->setEnabled(false);
+                            buttonsMulIntermediate[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttonsMulIntermediate[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsMulIntermediate[secondCardIndex]->setEnabled(false);
+                            buttonsMulIntermediate[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndicesMulIntermediate.clear();
                             flippedCountMulIntermediate = 0;
-                            pairsFoundMulIntermediate++;
-
+                            pairsFoundMulIntermediate++; // Incrementa el contador de parejas encontradas
                             if (currentPlayerIntermediate == 1) scorePlayer1Intermediate++;
                             else scorePlayer2Intermediate++;
 
                             // Verifica si se han encontrado todas las parejas
                             if (pairsFoundMulIntermediate == imagesMulIntermediate.size()) { // Ajuste para 24 cartas
                                 QString winnerMessage;
-                                if (scorePlayer1 > scorePlayer2) winnerMessage = "¡JUGADOR 1 HA GANADO!";
-                                else if (scorePlayer2 > scorePlayer1) winnerMessage = "¡JUGADOR 2 HA GANADO!";
+                                if (scorePlayer1Intermediate > scorePlayer2Intermediate) winnerMessage = "¡JUGADOR 1 HA GANADO!";
+                                else if (scorePlayer2Intermediate > scorePlayer1Intermediate) winnerMessage = "¡JUGADOR 2 HA GANADO!";
                                 else winnerMessage = "¡EMPATE!";
 
                                 resulInterMultLabel->setText(winnerMessage);
@@ -1112,12 +1160,15 @@ int main(int argc, char *argv[]) {
             // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
             else if (flippedCountMulIntermediate == 2) {
                 for (auto &button : buttonsMulIntermediate) {
-                    button->setEnabled(false);
+                    if (!button->property("matched").toBool()) {
+                        button->setEnabled(false);
+                    }
                 }
                 QTimer::singleShot(2000, [&]() {
                     for (auto &button : buttonsMulIntermediate) {
-                        if (button->isVisible()) {
-                            button->setEnabled(true);
+                        if (!button->property("matched").toBool()) {
+                            button->setStyleSheet(""); // Restablece el estilo por defecto
+                            button->setEnabled(true);  // Reactiva el botón
                         }
                     }
                 });
@@ -1181,6 +1232,8 @@ int main(int argc, char *argv[]) {
             button->setIcon(QIcon(backImageHard));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;"); // Restablece el estilo del botón
+            button->setProperty("matched", false); // Elimina la marca de emparejado
         }
     };
 
@@ -1199,7 +1252,7 @@ int main(int argc, char *argv[]) {
     for (int i = 0; i < 30; ++i) {
         buttonsMulHard[i] = new QPushButton(&gameWindowMultiplayerHard);
         buttonsMulHard[i]->setFixedSize(100, 100);
-        buttonsMulHard[i]->setStyleSheet("background-color: black;");
+        buttonsMulHard[i]->setStyleSheet("background-color: white;");
         buttonsMulHard[i]->setIcon(QIcon(backImageHard));
         buttonsMulHard[i]->setIconSize(QSize(95, 95));
         buttonsMulHard[i]->setProperty("flipped", false);
@@ -1228,8 +1281,14 @@ int main(int argc, char *argv[]) {
                     if (match) {
                         // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsMulHard[firstCardIndex]->setVisible(false);
-                            buttonsMulHard[secondCardIndex]->setVisible(false);
+                            buttonsMulHard[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsMulHard[firstCardIndex]->setEnabled(false);
+                            buttonsMulHard[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttonsMulHard[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsMulHard[secondCardIndex]->setEnabled(false);
+                            buttonsMulHard[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndicesMulHard.clear();
                             flippedCountMulHard = 0;
                             pairsFoundMulHard++; // Incrementa el contador de parejas encontradas
@@ -1274,12 +1333,15 @@ int main(int argc, char *argv[]) {
             // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
             else if (flippedCountMulHard == 2) {
                 for (auto &button : buttonsMulHard) {
-                    button->setEnabled(false);
+                    if (!button->property("matched").toBool()) {
+                        button->setEnabled(false);
+                    }
                 }
                 QTimer::singleShot(2000, [&]() {
                     for (auto &button : buttonsMulHard) {
-                        if (button->isVisible()) {
-                            button->setEnabled(true);
+                        if (!button->property("matched").toBool()) {
+                            button->setStyleSheet(""); // Restablece el estilo por defecto
+                            button->setEnabled(true);  // Reactiva el botón
                         }
                     }
                 });
@@ -1374,6 +1436,8 @@ int main(int argc, char *argv[]) {
     int pairsFoundCompetitive = 0;
     QVector<QPixmap> imagesEasyComp;
 
+    QVector<QWidget*> spacerWidgets(16);
+
     for (int i = 1; i <= 8; ++i) {
         QPixmap pixmap(QString("PlanetImages/image%1.png").arg(i));
         if (pixmap.isNull()) {
@@ -1397,6 +1461,8 @@ int main(int argc, char *argv[]) {
             button->setIcon(QIcon(backImage));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;"); // Restablece el estilo del botón
+            button->setProperty("matched", false); // Elimina la marca de emparejado
         }
     };
 
@@ -1424,7 +1490,7 @@ int main(int argc, char *argv[]) {
     for (int i = 0; i < 16; ++i) {
         buttonsCompetitive[i] = new QPushButton(&gameWindowCompetitive);
         buttonsCompetitive[i]->setFixedSize(100, 100);
-        buttonsCompetitive[i]->setStyleSheet("background-color: black;");
+        buttonsCompetitive[i]->setStyleSheet("background-color: white;");
         buttonsCompetitive[i]->setIcon(QIcon(backImage)); 
         buttonsCompetitive[i]->setIconSize(QSize(96, 96));
         buttonsCompetitive[i]->setProperty("flipped", false);
@@ -1453,11 +1519,18 @@ int main(int argc, char *argv[]) {
                     if (match) {
                         // Si hacen match, espera 1 segundo antes de hacerlas desaparecer
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsCompetitive[firstCardIndex]->setVisible(false);
-                            buttonsCompetitive[secondCardIndex]->setVisible(false);
+                            // Hacer los botones transparentes y desactivarlos
+                            buttonsCompetitive[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsCompetitive[firstCardIndex]->setEnabled(false);
+                            buttonsCompetitive[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttonsCompetitive[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsCompetitive[secondCardIndex]->setEnabled(false);
+                            buttonsCompetitive[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndicesCompetitive.clear();
                             flippedCountCompetitive = 0;
-                            pairsFoundCompetitive++; // Incrementa el contador de parejas encontradas
+                            pairsFoundCompetitive++;
                             
                             if (pairsFoundCompetitive == totalPairs) {
                                 timerCompetitive.stop();
@@ -1487,12 +1560,15 @@ int main(int argc, char *argv[]) {
             // Deshabilita temporalmente todos los botones para evitar que se volteen más de dos cartas
             else if (flippedCountCompetitive == 2) {
                 for (auto &button : buttonsCompetitive) {
-                    button->setEnabled(false);
+                    if (!button->property("matched").toBool()) {
+                        button->setEnabled(false);
+                    }
                 }
                 QTimer::singleShot(800, [&]() {
                     for (auto &button : buttonsCompetitive) {
-                        if (button->isVisible()) {
-                            button->setEnabled(true);
+                        if (!button->property("matched").toBool()) {
+                            button->setStyleSheet(""); // Restablece el estilo por defecto
+                            button->setEnabled(true);  // Reactiva el botón
                         }
                     }
                 });
@@ -1554,15 +1630,17 @@ int main(int argc, char *argv[]) {
 
     auto resetGameInterCompetitive = [&]() {
         memoryGameIntermediate.fillMatrix();
-        timeLeftInterCompetitive = 60;
-        timerLabelInterCompetitive.setText("TIME : 1:20");
-        pairsFoundInterCompetitive = 0;
+        timeLeftInterCompetitive = 80; // Restablece el tiempo
+        timerLabelInterCompetitive.setText("TIME : 1:20"); // Restablece el texto del cronómetro
+        pairsFoundInterCompetitive = 0; // Restablece el contador de parejas encontradas
 
         for (auto &button : buttonsInterCompetitive) {
             button->setVisible(true);
             button->setIcon(QIcon(backImageInter));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;"); // Restablece el estilo del botón
+            button->setProperty("matched", false); // Elimina la marca de emparejado
         }
     };
 
@@ -1592,7 +1670,7 @@ int main(int argc, char *argv[]) {
     for (int i = 0; i < 24; ++i) {
         buttonsInterCompetitive[i] = new QPushButton(&gameWindowInterCompetitive);
         buttonsInterCompetitive[i]->setFixedSize(110, 110);
-        buttonsInterCompetitive[i]->setStyleSheet("background-color: black;");
+        buttonsInterCompetitive[i]->setStyleSheet("background-color: white;");
         buttonsInterCompetitive[i]->setIcon(QIcon(backImageInter)); 
         buttonsInterCompetitive[i]->setIconSize(QSize(105, 105));
         buttonsInterCompetitive[i]->setProperty("flipped", false);
@@ -1618,8 +1696,14 @@ int main(int argc, char *argv[]) {
 
                     if (match) {
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsInterCompetitive[firstCardIndex]->setVisible(false);
-                            buttonsInterCompetitive[secondCardIndex]->setVisible(false);
+                            buttonsInterCompetitive[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsInterCompetitive[firstCardIndex]->setEnabled(false);
+                            buttonsInterCompetitive[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttonsInterCompetitive[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsInterCompetitive[secondCardIndex]->setEnabled(false);
+                            buttonsInterCompetitive[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndicesInterCompetitive.clear();
                             flippedCountInterCompetitive = 0;
                             pairsFoundInterCompetitive++;
@@ -1649,12 +1733,15 @@ int main(int argc, char *argv[]) {
                 }
             } else if (flippedCountInterCompetitive == 2) {
                 for (auto &button : buttonsInterCompetitive) {
-                    button->setEnabled(false);
+                    if (!button->property("matched").toBool()) {
+                        button->setEnabled(false);
+                    }
                 }
                 QTimer::singleShot(800, [&]() {
                     for (auto &button : buttonsInterCompetitive) {
-                        if (button->isVisible()) {
-                            button->setEnabled(true);
+                        if (!button->property("matched").toBool()) {
+                            button->setStyleSheet(""); // Restablece el estilo por defecto
+                            button->setEnabled(true);  // Reactiva el botón
                         }
                     }
                 });
@@ -1725,6 +1812,8 @@ int main(int argc, char *argv[]) {
             button->setIcon(QIcon(backImageHard));
             button->setProperty("flipped", false);
             button->setEnabled(true);
+            button->setStyleSheet("background-color: white;");
+            button->setProperty("matched", false);
         }
     };
 
@@ -1753,7 +1842,7 @@ int main(int argc, char *argv[]) {
     for (int i = 0; i < 30; ++i) {
         buttonsHardCompetitive[i] = new QPushButton(&gameWindowHardCompetitive);
         buttonsHardCompetitive[i]->setFixedSize(100, 100); // Ajusta el tamaño de los botones
-        buttonsHardCompetitive[i]->setStyleSheet("background-color: black;");
+        buttonsHardCompetitive[i]->setStyleSheet("background-color: white;");
         buttonsHardCompetitive[i]->setIcon(QIcon(backImageHard)); 
         buttonsHardCompetitive[i]->setIconSize(QSize(95, 95));
         buttonsHardCompetitive[i]->setProperty("flipped", false);
@@ -1778,11 +1867,19 @@ int main(int argc, char *argv[]) {
 
                     if (match) {
                         QTimer::singleShot(1000, [&, firstCardIndex, secondCardIndex]() {
-                            buttonsHardCompetitive[firstCardIndex]->setVisible(false);
-                            buttonsHardCompetitive[secondCardIndex]->setVisible(false);
+                            buttonsHardCompetitive[firstCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsHardCompetitive[firstCardIndex]->setEnabled(false);
+                            buttonsHardCompetitive[firstCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
+                            buttonsHardCompetitive[secondCardIndex]->setStyleSheet("background-color: transparent; border: none;");
+                            buttonsHardCompetitive[secondCardIndex]->setEnabled(false);
+                            buttonsHardCompetitive[secondCardIndex]->setProperty("matched", true); // Marca el botón como emparejado
+
                             flippedIndicesHardCompetitive.clear();
                             flippedCountHardCompetitive = 0;
                             pairsFoundHardCompetitive++;
+
+
                             // Verifica si se han encontrado todas las parejas
                             if (pairsFoundHardCompetitive == totalPairsHardCompetitive) {
                                 timerHardCompetitive.stop();
@@ -1808,12 +1905,15 @@ int main(int argc, char *argv[]) {
                 }
             } else if (flippedCountHardCompetitive == 2) {
                 for (auto &button : buttonsHardCompetitive) {
-                    button->setEnabled(false);
+                    if (!button->property("matched").toBool()) {
+                        button->setEnabled(false);
+                    }
                 }
                 QTimer::singleShot(800, [&]() {
                     for (auto &button : buttonsHardCompetitive) {
-                        if (button->isVisible()) {
-                            button->setEnabled(true);
+                        if (!button->property("matched").toBool()) {
+                            button->setStyleSheet(""); // Restablece el estilo por defecto
+                            button->setEnabled(true);  // Reactiva el botón
                         }
                     }
                 });
